@@ -58,37 +58,6 @@
     });
   }
 
-  /* ---------- Karta analizy spółki ---------- */
-  function fillDialog(row) {
-    const d = row.dataset;
-    document.getElementById('co-meta').textContent = d.ticker + ' · ' + d.sector + ' · ' + d.date;
-    document.getElementById('co-name').textContent = d.company;
-    document.getElementById('co-price').textContent = d.price;
-    document.getElementById('co-model').textContent = d.model;
-    const devEl = document.getElementById('co-dev');
-    devEl.textContent = d.devtxt;
-    devEl.className = parseFloat(d.dev || '0') >= 0 ? 'dev dev--pos' : 'dev dev--neg';
-    document.getElementById('co-analyst').textContent = d.analyst;
-    document.getElementById('co-note').textContent = d.note || 'Opis analizy do uzupełnienia.';
-  }
-
-  function initDialog() {
-    const dialog = document.getElementById('co-dialog');
-    if (typeof dialog.showModal !== 'function') return;
-
-    document.querySelectorAll('#val-index .vrow:not(.vrow--head)').forEach(function (row) {
-      const open = function () { fillDialog(row); dialog.showModal(); };
-      row.addEventListener('click', open);
-      row.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
-      });
-    });
-
-    dialog.addEventListener('click', function (e) {
-      if (e.target === dialog) dialog.close();
-    });
-  }
-
   /* ---------- Wykres: portfel vs benchmark ---------- */
   function readSeries() {
     const raw = document.getElementById('perf-data');
@@ -175,7 +144,6 @@
 
   initModes();
   initFilterAndSort();
-  initDialog();
   initChart();
   initCopyIban();
 })();

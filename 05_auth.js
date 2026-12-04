@@ -45,6 +45,7 @@
       form.reset();
       dialog.close();
       window.dispatchEvent(new CustomEvent('hossa:authchange', { detail: { isAuth: true } }));
+      if (!window.location.hash || window.location.hash === '#start') window.location.hash = '#pulpit';
       return;
     }
     errEl.textContent = 'Nieprawidłowy login lub hasło.';
