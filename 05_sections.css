@@ -1,6 +1,6 @@
 /* Koncepcja 05: sekcje wspólne (hero, karty działów, ludzie, wiersze, kafle). */
 
-.sec { padding: 96px 0; border-bottom: 1px solid var(--line); }
+.sec { padding: 88px 0; border-bottom: 1px solid var(--line); }
 .sec--paper { background: var(--paper-alt); }
 .sec--white { background: var(--white); }
 
@@ -12,23 +12,15 @@
   overflow: hidden;
   color: var(--white);
   padding: 96px 0 104px;
-  background: radial-gradient(circle at 80% 30%, #2b4232 0%, var(--forest-900) 45%, var(--forest-950) 100%);
-}
-.hero-dark::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 64px 64px;
+  background: var(--forest-950);
+  border-bottom: 1px solid #000;
 }
 .hero-dark--short { padding: 80px 0 88px; }
 .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 64px; align-items: center; }
 
 .hero-stats { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line-dark); border-left: 1px solid var(--line-dark); }
 .hero-stat { padding: 28px 24px; border-right: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark); }
-.hero-stat strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 2.8rem; line-height: 1; margin-bottom: 8px; }
+.hero-stat strong { display: block; font-family: var(--serif); font-weight: 600; font-size: 2.3rem; line-height: 1; margin-bottom: 10px; letter-spacing: -0.01em; }
 .hero-stat span { font-size: 0.82rem; color: #adc1b4; }
 
 /* Karty działów na stronie startowej */
@@ -42,7 +34,7 @@
   background: var(--white);
   transition: background 0.25s var(--ease), color 0.25s var(--ease);
 }
-.dept-card h3 { font-family: var(--serif); font-weight: 400; font-size: 1.7rem; line-height: 1.1; color: var(--forest-950); }
+.dept-card h3 { font-family: var(--serif); font-weight: 600; font-size: 1.4rem; line-height: 1.1; color: var(--forest-950); }
 .dept-card p { font-size: 0.9rem; color: var(--ink-soft); flex: 1; }
 .dept-card .more { font-size: 0.82rem; font-weight: 600; color: var(--forest); }
 .dept-card--accent { grid-column: span 2; background: var(--forest); }
@@ -104,7 +96,7 @@ a.person:hover strong { color: var(--forest); }
 .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
 .tile { background: var(--white); padding: 30px 26px; display: flex; flex-direction: column; gap: 10px; min-height: 210px; }
 .tile .idx { text-transform: uppercase; letter-spacing: 0.1em; }
-.tile h3 { font-family: var(--serif); font-weight: 400; font-size: 1.55rem; line-height: 1.12; color: var(--forest-950); }
+.tile h3 { font-family: var(--serif); font-weight: 600; font-size: 1.3rem; line-height: 1.12; color: var(--forest-950); }
 .tile p { font-size: 0.9rem; color: var(--ink-soft); }
 
 @media (max-width: 1024px) {

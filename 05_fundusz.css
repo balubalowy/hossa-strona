@@ -81,7 +81,7 @@
 .co-dialog { margin: auto; width: min(460px, calc(100% - 32px)); border: 1px solid var(--line); padding: 36px; background: var(--white); color: var(--ink); }
 .co-dialog::backdrop { background: rgba(17, 28, 21, 0.55); backdrop-filter: blur(3px); }
 .co-dialog small { font: 0.7rem var(--mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--sage); }
-.co-dialog h3 { font-family: var(--serif); font-weight: 400; font-size: 2rem; line-height: 1.1; color: var(--forest-950); margin: 6px 0 14px; }
+.co-dialog h3 { font-family: var(--serif); font-weight: 600; font-size: 1.7rem; line-height: 1.1; color: var(--forest-950); margin: 6px 0 14px; }
 .co-dialog p { font-size: 0.92rem; color: var(--ink-soft); }
 .co-close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border: 1px solid var(--line); background: none; font-size: 1.3rem; cursor: pointer; color: var(--ink-soft); }
 .co-close:hover { border-color: var(--forest); color: var(--forest-950); }

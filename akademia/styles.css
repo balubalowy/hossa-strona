@@ -1,6 +1,6 @@
 /* FinModel Academy · Fundusz Hossa ProCapital
    Styl w duchu strony Funduszu: jasne tło, ciemny tekst, oszczędne akcenty.
-   Paleta: oficjalne 10 barw Funduszu (Starter wyceny, Moduł B.2). Kroje i paleta: wg 05_base.css strony Hossy (Plus Jakarta Sans, Instrument Serif, JetBrains Mono). */
+   Paleta: oficjalne 10 barw Funduszu (Starter wyceny, Moduł B.2). Kroje i paleta: wg 05_base.css strony Hossy (Libre Franklin, Source Serif 4). */
 
 /* ---------- tokeny ---------- */
 :root {
@@ -16,9 +16,9 @@
   --sheet-h: #304536; --on-sheet-h: #ffffff; --target: #f6f3ea;
   --heat-0: #eceeeb; --heat-1: #c5d4ca; --heat-2: #84a08c; --heat-3: #304536;
   --shadow: none;
-  --font: 'Plus Jakarta Sans', -apple-system, sans-serif;
-  --serif: 'Instrument Serif', Georgia, serif;
-  --mono: 'JetBrains Mono', monospace;
+  --font: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
+  --serif: 'Source Serif 4', Georgia, serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, monospace;
   --sidebar-w: 264px; --radius: 0; --gap: 20px;
   color-scheme: light;
 }
@@ -510,10 +510,10 @@ body.present .sheet { font-size: 16px; }
 .auth-home:hover .auth-back { color: var(--accent); }
 
 /* ---------- dopasowanie do strony Hossy (05_base.css) ---------- */
-h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02em; line-height: 1.06; }
-h1 { font-size: clamp(2.4rem, 4.4vw, 3.4rem); }
-h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
-.eyebrow { font-family: var(--mono); font-weight: 400; font-size: .72rem; letter-spacing: .14em; color: var(--sage); }
+h1, h2 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.01em; line-height: 1.12; }
+h1 { font-size: clamp(2.1rem, 3.6vw, 2.9rem); }
+h2 { font-size: clamp(1.45rem, 2.2vw, 1.8rem); }
+.eyebrow { font-family: var(--font); font-weight: 600; font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--sage); }
 .logo { width: 38px; height: 38px; }
 .logo-lg { width: 64px; height: 64px; }
 .sb-brand { flex-direction: row; align-items: center; gap: 12px; }

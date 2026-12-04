@@ -6,11 +6,18 @@
   <title>KNRK Hossa ProCapital - Koło i Fundusz</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="05_base.css" />
   <link rel="stylesheet" href="05_sections.css" />
   <link rel="stylesheet" href="05_fundusz.css" />
   <link rel="stylesheet" href="05_intranet.css" />
+  <link rel="stylesheet" href="05_extras.css" />
+  <script>
+    // Krótkie intro z logo 3D: raz na sesję, pomijane przy ograniczonym ruchu.
+    try {
+      if (!sessionStorage.getItem('hossa_intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro');
+    } catch (e) {}
+  </script>
 </head>
 <body class="is-guest">
   <svg class="sprite" aria-hidden="true">
@@ -28,6 +35,32 @@
       </g>
     </symbol>
   </svg>
+
+  <div class="loader" role="status" aria-label="Wczytywanie strony Hossa ProCapital">
+    <div class="loader-inner">
+      <div>
+        <div class="loader-stage"><div class="loader-coin">
+          <svg style="transform:translateZ(-6.0px);color:#d9e6dd"><use href="#hossa-logo" /></svg>
+          <svg style="transform:translateZ(-5.0px);color:#74917d"><use href="#hossa-logo" /></svg>
+          <svg style="transform:translateZ(-4.0px);color:#698672"><use href="#hossa-logo" /></svg>
+          <svg style="transform:translateZ(-3.0px);color:#5e7b68"><use href="#hossa-logo" /></svg>
+          <svg style="transform:translateZ(-2.0px);color:#54705d"><use href="#hossa-logo" /></svg>
+          <svg style="transform:translateZ(-1.0px);color:#496552"><use href="#hossa-logo" /></svg>
+          <svg style="transform:translateZ(0.0px);color:#3e5a47"><use href="#hossa-logo" /></svg>
+          <svg style="transform:translateZ(1.0px);color:#496552"><use href="#hossa-logo" /></svg>
+          <svg style="transform:translateZ(2.0px);color:#54705d"><use href="#hossa-logo" /></svg>
+          <svg style="transform:translateZ(3.0px);color:#5e7b68"><use href="#hossa-logo" /></svg>
+          <svg style="transform:translateZ(4.0px);color:#698672"><use href="#hossa-logo" /></svg>
+          <svg style="transform:translateZ(5.0px);color:#74917d"><use href="#hossa-logo" /></svg>
+          <svg style="transform:translateZ(6.0px);color:#ffffff"><use href="#hossa-logo" /></svg>
+        </div></div>
+        <div class="loader-shadow"></div>
+      </div>
+      <div class="loader-word">Hossa <span>ProCapital</span></div>
+      <div class="loader-bar"><i></i></div>
+      <div class="loader-meta">KNRK · UEW · od 1997</div>
+    </div>
+  </div>
 
   <div class="topbar">
     <div class="wrap topbar-inner">
@@ -51,12 +84,14 @@
         <a href="#rekrutacja" data-tab="rekrutacja">Rekrutacja</a>
         <a href="#akademia" data-tab="akademia">Akademia</a>
         <a href="#pulpit" data-tab="pulpit" class="intranet-only">Pulpit</a>
+        <a href="#komunikator" data-tab="komunikator" class="intranet-only">Komunikator</a>
         <a href="#nauka" data-tab="nauka" class="intranet-only">Nauka</a>
         <a href="#projekty" data-tab="projekty" class="intranet-only">Projekty</a>
         <a href="#pr" data-tab="pr" class="intranet-only">PR</a>
         <a href="#marketing" data-tab="marketing" class="intranet-only">Marketing</a>
         <a href="#finanse" data-tab="finanse" class="intranet-only">Finanse</a>
         <a href="#hr" data-tab="hr" class="intranet-only">HR</a>
+        <button type="button" class="nav-search" id="open-search" aria-label="Szukaj na stronie" title="Szukaj (Ctrl/⌘ + K)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5" /><path d="M11 11l3.5 3.5" /></svg><kbd>⌘K</kbd></button>
         <button type="button" class="auth-btn" id="open-login">Zaloguj</button>
         <button type="button" class="auth-btn auth-btn--out intranet-only" id="logout-btn">Wyloguj</button>
       </nav>
@@ -580,6 +615,9 @@
             <a href="#finanse" class="hub-card"><h3>Finanse i Administracja</h3><p>Budżet działów, umowy, dokumentacja statutowa i darowizny.</p><span class="meta">Liderka: Nikola Wąsowska</span></a>
             <a href="#hr" class="hub-card"><h3>HR</h3><p>Rekrutacja, onboarding nowych osób, integracja i aktywność członków.</p><span class="meta">Lider: Andreas Frączek</span></a>
           </div>
+          <div class="hub-grid" style="margin-top:24px;grid-template-columns:1fr">
+            <a href="#komunikator" class="hub-card"><span class="ubadge" data-unread="all" hidden></span><h3>Komunikator Koła</h3><p>Kanały działów i Funduszu z rangami członków, przypiętymi zasadami i poleceniami Hossa Bota (/portfel, /case TXT). Skrót do wyszukiwania: Ctrl/⌘ + K.</p><span class="meta">8 kanałów · rangi wg funkcji w Kole</span></a>
+          </div>
         </div>
       </section>
 
@@ -593,6 +631,18 @@
             <div class="doc-item"><strong>28-punktowa checklista (`Checklista_Wyceny_Funduszu_Hossa_ProCapital.xlsx`)</strong><span>Kontrola przed oddaniem do KI</span></div>
             <div class="doc-item"><strong>Polityka Inwestycyjna (`polityka-inwestycyjna.pdf`)</strong><span>SAA 70/30, limity GICS, wRP + BL</span></div>
           </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============ INTRANET: KOMUNIKATOR ============ -->
+    <section class="view intranet-only" id="view-komunikator" data-view="komunikator" hidden>
+      <section class="sec sec--paper" style="padding-top:48px">
+        <div class="wrap">
+          <div class="kicker">Intranet · Komunikator</div>
+          <h2 class="h2">Kanały Koła i Funduszu</h2>
+          <div class="chat chat--full" data-channel="ogolny"></div>
+          <p class="demo-note">Makieta: wiadomości przykładowe, nowe wpisy zapisują się wyłącznie w tej przeglądarce. Kliknij osobę, aby zobaczyć jej rangi. Wpisz <code>/</code>, aby zobaczyć polecenia.</p>
         </div>
       </section>
     </section>
@@ -611,6 +661,11 @@
           </tbody>
         </table>
       </div></section>
+      <section class="sec sec--paper" id="kanal-nauka"><div class="wrap">
+        <div class="kicker">Mini forum działu</div>
+        <h2 class="h2">Kanał #nauka</h2>
+        <div class="chat" data-channel="nauka"></div>
+      </div></section>
     </section>
 
     <section class="view intranet-only" id="view-projekty" data-view="projekty" hidden>
@@ -626,6 +681,11 @@
           </tbody>
         </table>
       </div></section>
+      <section class="sec sec--paper" id="kanal-projekty"><div class="wrap">
+        <div class="kicker">Mini forum działu</div>
+        <h2 class="h2">Kanał #projekty</h2>
+        <div class="chat" data-channel="projekty"></div>
+      </div></section>
     </section>
 
     <section class="view intranet-only" id="view-pr" data-view="pr" hidden>
@@ -640,6 +700,11 @@
           </tbody>
         </table>
       </div></section>
+      <section class="sec sec--paper" id="kanal-pr"><div class="wrap">
+        <div class="kicker">Mini forum działu</div>
+        <h2 class="h2">Kanał #pr</h2>
+        <div class="chat" data-channel="pr"></div>
+      </div></section>
     </section>
 
     <section class="view intranet-only" id="view-marketing" data-view="marketing" hidden>
@@ -652,6 +717,11 @@
             <tr><td><strong>Identyfikacja wizualna</strong></td><td>Szablony grafik, prezentacji oraz materiałów na wydarzenia.</td><td>Ciągłe</td></tr>
           </tbody>
         </table>
+      </div></section>
+      <section class="sec sec--paper" id="kanal-marketing"><div class="wrap">
+        <div class="kicker">Mini forum działu</div>
+        <h2 class="h2">Kanał #marketing</h2>
+        <div class="chat" data-channel="marketing"></div>
       </div></section>
     </section>
 
@@ -666,6 +736,11 @@
           </tbody>
         </table>
       </div></section>
+      <section class="sec sec--paper" id="kanal-finanse"><div class="wrap">
+        <div class="kicker">Mini forum działu</div>
+        <h2 class="h2">Kanał #finanse</h2>
+        <div class="chat" data-channel="finanse"></div>
+      </div></section>
     </section>
 
     <section class="view intranet-only" id="view-hr" data-view="hr" hidden>
@@ -678,6 +753,11 @@
             <tr><td><strong>Onboarding i integracja</strong></td><td>Wprowadzenie nowych członków i spotkania wewnętrzne Koła.</td><td>Po naborze</td></tr>
           </tbody>
         </table>
+      </div></section>
+      <section class="sec sec--paper" id="kanal-hr"><div class="wrap">
+        <div class="kicker">Mini forum działu</div>
+        <h2 class="h2">Kanał #hr</h2>
+        <div class="chat" data-channel="hr"></div>
       </div></section>
     </section>
   </main>
@@ -708,5 +788,6 @@
   <script src="05_auth.js"></script>
   <script src="05_nav.js"></script>
   <script src="05_fundusz.js"></script>
+  <script src="05_extras.js"></script>
 </body>
 </html>

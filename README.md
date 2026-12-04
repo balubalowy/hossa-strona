@@ -9,6 +9,7 @@ Statyczna strona Koła Naukowego Rynków Kapitałowych Hossa ProCapital (UE we W
 - `05_sections.css` - układ sekcji wspólnych (hero, kafle, Zarząd, tabele).
 - `05_fundusz.css` - karta portfela, pasek SAA, tabela Case Studies, lista pozycji i sekcja wsparcia.
 - `05_intranet.css` - pulpit członka, tabele działów oraz układ podstron spółek.
+- `05_extras.css`, `05_extras.js` - intro z logo 3D (raz na sesję), Komunikator intranetu (kanały działów, rangi członków, Hossa Bot: `/portfel`, `/case TXT`, `/kto`, `/rangi`) oraz wyszukiwarka Ctrl/⌘ + K. Typografia: Source Serif 4 + Libre Franklin.
 - `05_auth.js` - obsługa sesji demonstracyjnej w `sessionStorage`.
 - `05_nav.js` - routing po `#hash`, menu mobilne i blokada zakładek intranetu dla gości.
 - `05_fundusz.js` - przełącznik `Case Studies` / `Lista pozycji`, filtr, sortowanie po odchyleniu, wykres SVG oraz kopiowanie IBAN.

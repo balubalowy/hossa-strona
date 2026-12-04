@@ -1,4 +1,5 @@
-/* Koncepcja 05: KNRK Hossa ProCapital - baza, nawigacja, logowanie. */
+/* KNRK Hossa ProCapital - baza, nawigacja, logowanie.
+   Typografia: Source Serif 4 (nagłówki, optyczne rozmiary) + Libre Franklin (tekst, cyfry tabelaryczne). */
 :root {
   --forest-950: #111c15;
   --forest-900: #1a2a20;
@@ -15,9 +16,9 @@
   --up: #1c7844;
   --up-light: #84e4ae;
   --warn: #9a6a12;
-  --serif: 'Instrument Serif', Georgia, serif;
-  --sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
-  --mono: 'JetBrains Mono', monospace;
+  --serif: 'Source Serif 4', 'Iowan Old Style', Georgia, serif;
+  --sans: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif; /* etykiety i liczby: cyfry tabelaryczne, bez kroju maszynowego */
   --maxw: 1320px;
   --pad: 40px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -32,8 +33,13 @@ body {
   color: var(--ink);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
 }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+::selection { background: var(--forest); color: var(--white); }
 
 a { color: inherit; text-decoration: none; }
 :focus-visible { outline: 2px solid var(--up); outline-offset: 3px; }
@@ -43,35 +49,39 @@ a { color: inherit; text-decoration: none; }
 /* Typografia: line-height >= 1.04, żeby ogonki polskich znaków się nie stykały */
 .h1 {
   font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(3rem, 6.2vw, 5.4rem);
-  line-height: 1.04;
-  letter-spacing: -0.025em;
+  font-weight: 600;
+  font-size: clamp(2.5rem, 4.6vw, 3.9rem);
+  line-height: 1.07;
+  letter-spacing: -0.014em;
+  font-optical-sizing: auto;
   margin-bottom: 28px;
 }
-.h1 em { font-style: italic; color: var(--up-light); }
-.h1--md { font-size: clamp(2.6rem, 4.8vw, 4.2rem); }
+.h1 em { font-style: normal; color: #b9cdbf; }
+.h1--md { font-size: clamp(2.3rem, 3.9vw, 3.3rem); }
 
 .h2 {
   font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(2.1rem, 3.8vw, 3.1rem);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  font-size: clamp(1.8rem, 2.9vw, 2.45rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
   color: var(--forest-950);
   margin-bottom: 24px;
 }
 .h2--light { color: var(--white); }
 
 .kicker {
-  font-family: var(--mono);
-  font-size: 0.72rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 600 0.7rem var(--sans);
   text-transform: uppercase;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   color: var(--sage);
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
-.kicker--light { color: var(--up-light); }
+.kicker::before { content: ''; width: 22px; height: 1px; background: currentColor; }
+.kicker--light { color: #9fb3a6; }
 
 .lead { font-size: 1.04rem; line-height: 1.72; color: var(--ink-soft); max-width: 580px; }
 .lead--light { color: var(--light-soft); }
@@ -84,8 +94,9 @@ a { color: inherit; text-decoration: none; }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font: 600 0.86rem var(--sans);
-  padding: 12px 22px;
+  font: 600 0.84rem var(--sans);
+  letter-spacing: 0.01em;
+  padding: 13px 24px;
   border: 1px solid transparent;
   cursor: pointer;
   transition: background 0.25s var(--ease), border-color 0.25s var(--ease);
@@ -119,13 +130,14 @@ a { color: inherit; text-decoration: none; }
 .brand-name strong { font-size: 0.94rem; color: var(--forest-950); }
 .brand-name span { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sage); }
 
-.nav-tabs { display: flex; align-items: stretch; height: 100%; gap: 4px; }
+.nav-tabs { display: flex; align-items: stretch; height: 100%; gap: 0; }
 .nav-tabs a {
   display: flex;
   align-items: center;
-  padding: 0 14px;
-  font-size: 0.86rem;
+  padding: 0 11px;
+  font-size: 0.84rem;
   font-weight: 600;
+  white-space: nowrap;
   color: var(--ink-soft);
   border-bottom: 2px solid transparent;
   transition: color 0.2s, border-color 0.2s;
