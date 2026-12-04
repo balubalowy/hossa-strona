@@ -149,16 +149,16 @@
             </div>
           </div>
           <aside class="portfolio-card" aria-label="Podsumowanie portfela">
-            <div class="pc-head"><span>Portfel funduszu</span><span>Benchmark 60% WIG / 40% TBSP</span></div>
+            <div class="pc-head"><span>Portfel funduszu</span><span>Benchmark 60% sWIG80 / 40% TBSP</span></div>
             <div class="pc-kpis">
-              <div><small>Aktywa netto (AUM)</small><strong>60 800 PLN</strong></div>
-              <div><small>Zwrot od startu</small><strong class="up">+1,33%</strong></div>
-              <div><small>Zatwierdzone analizy</small><strong>12</strong></div>
+              <div><small>Aktywa netto (AUM)</small><strong>80 419 PLN</strong></div>
+              <div><small>Zwrot od startu</small><strong class="neg">-1,33%</strong></div>
+              <div><small>Pozycji w portfelu</small><strong>8 (6 akcji · 2 ETF)</strong></div>
             </div>
             <div class="pc-chart" id="perf-chart" aria-live="polite"></div>
             <div class="saa">
               <div class="saa-bar"><span class="saa-eq">Akcje 70%</span><span class="saa-bond">Skarbowe 30%</span></div>
-              <small>Alokacja strategiczna (SAA) wg Polityki Inwestycyjnej</small>
+              <small>Alokacja strategiczna (SAA) wg Polityki Inwestycyjnej · stan na 2026-12-04</small>
             </div>
           </aside>
         </div>
@@ -175,7 +175,7 @@
             </div>
             <div class="mode-tabs" role="tablist" aria-label="Widok danych funduszu">
               <button class="m-tab active" data-mode="cases" role="tab" aria-selected="true">Case Studies (13)</button>
-              <button class="m-tab" data-mode="positions" role="tab" aria-selected="false">Lista pozycji (12)</button>
+              <button class="m-tab" data-mode="positions" role="tab" aria-selected="false">Lista pozycji (8)</button>
             </div>
           </div>
 
@@ -210,21 +210,17 @@
           </div>
 
           <div id="panel-positions" hidden>
-            <p class="hint">Zatwierdzone spółki ze skoroszytu portfela (`3_PORTFEL`). Udziały procentowe i daty transakcji do podpięcia z rachunku maklerskiego.</p>
+            <p class="hint">Aktualny skład portfela z `hossaprocapital.pl/fundusz/#przeglad` (stan na 2026-12-04, 17:00).</p>
             <div class="val-index">
-              <div class="vrow vrow--head vrow--pos"><div>Spółka</div><div>Sektor GICS</div><div>Status modelu</div><div class="hide-sm">Ostatnia aktualizacja</div></div>
-              <a class="vrow vrow--pos" href="rainbow-tours/index.html"><div class="co">RBW · Rainbow Tours</div><div class="sub">Consumer Discretionary</div><div class="num">Zaktualizowane</div><div class="sub hide-sm">2026-11-08</div></a>
-              <a class="vrow vrow--pos" href="text/index.html"><div class="co">TXT · Text S.A.</div><div class="sub">Information Technology</div><div class="num">Zaktualizowane</div><div class="sub hide-sm">2026-10-08</div></a>
-              <a class="vrow vrow--pos" href="arlen/index.html"><div class="co">ARL · Arlen S.A.</div><div class="sub">Industrials</div><div class="num">Zaktualizowane</div><div class="sub hide-sm">2026-10-27</div></a>
-              <a class="vrow vrow--pos" href="selvita/index.html"><div class="co">SLV · Selvita S.A.</div><div class="sub">Health Care</div><div class="num">Zaktualizowane</div><div class="sub hide-sm">2026-11-01</div></a>
-              <a class="vrow vrow--pos" href="voxel/index.html"><div class="co">VOX · Voxel S.A.</div><div class="sub">Health Care</div><div class="num">Zaktualizowane</div><div class="sub hide-sm">2026-11-02</div></a>
-              <a class="vrow vrow--pos" href="grupa-pracuj/index.html"><div class="co">GPP · Grupa Pracuj</div><div class="sub">Information Technology</div><div class="num">Zaktualizowane</div><div class="sub hide-sm">2026-10-14</div></a>
-              <a class="vrow vrow--pos" href="auto-partner/index.html"><div class="co">APR · Auto Partner</div><div class="sub">Consumer Discretionary</div><div class="num">Zaktualizowane</div><div class="sub hide-sm">2026-10-27</div></a>
-              <a class="vrow vrow--pos" href="dadelo/index.html"><div class="co">DAD · Dadelo S.A.</div><div class="sub">Consumer Discretionary</div><div class="num">Zaktualizowane</div><div class="sub hide-sm">2026-10-22</div></a>
-              <a class="vrow vrow--pos" href="sniezka/index.html"><div class="co">SKA · Śnieżka S.A.</div><div class="sub">Materials</div><div class="num">Zaktualizowane</div><div class="sub hide-sm">2026-10-23</div></a>
-              <a class="vrow vrow--pos" href="wittchen/index.html"><div class="co">WTN · WITTCHEN S.A.</div><div class="sub">Consumer Discretionary</div><div class="num">Zaktualizowane</div><div class="sub hide-sm">2026-10-07</div></a>
-              <a class="vrow vrow--pos" href="benefit-systems/index.html"><div class="co">BFT · Benefit Systems</div><div class="sub">Consumer Discretionary</div><div class="num">Zaktualizowane</div><div class="sub hide-sm">2026-10-31</div></a>
-              <a class="vrow vrow--pos" href="wawel/index.html"><div class="co">WWL · Wawel S.A.</div><div class="sub">Consumer Staples</div><div class="num">Niezaktualizowane</div><div class="sub hide-sm">2026-10-25</div></a>
+              <div class="vrow vrow--head vrow--pos"><div>Pozycja</div><div>Sektor</div><div>Udział</div><div class="hide-sm">Zwrot</div></div>
+              <div class="vrow vrow--pos"><div class="co">BETA ETF sWIG80TR FIZ</div><div class="sub">ETF akcyjny</div><div class="num">41,8%</div><div class="dev dev--neg hide-sm">-5,92%</div></div>
+              <div class="vrow vrow--pos"><div class="co">BETA ETF TBSP FIZ</div><div class="sub">ETF obligacyjny</div><div class="num">29,7%</div><div class="dev dev--pos hide-sm">+2,43%</div></div>
+              <a class="vrow vrow--pos" href="text/index.html"><div class="co">Text S.A.</div><div class="sub">Technologia</div><div class="num">6,8%</div><div class="dev dev--pos hide-sm">+0,94%</div></a>
+              <a class="vrow vrow--pos" href="rainbow-tours/index.html"><div class="co">Rainbow Tours S.A.</div><div class="sub">Turystyka</div><div class="num">6,1%</div><div class="dev dev--neg hide-sm">-0,16%</div></a>
+              <a class="vrow vrow--pos" href="diagnostyka/index.html"><div class="co">Diagnostyka S.A.</div><div class="sub">Ochrona zdrowia</div><div class="num">4,6%</div><div class="dev dev--neg hide-sm">-13,84%</div></a>
+              <a class="vrow vrow--pos" href="selvita/index.html"><div class="co">Selvita S.A.</div><div class="sub">Biotechnologia</div><div class="num">4,0%</div><div class="dev dev--pos hide-sm">+9,57%</div></a>
+              <a class="vrow vrow--pos" href="grupa-pracuj/index.html"><div class="co">Grupa Pracuj S.A.</div><div class="sub">HR / Rekrutacja</div><div class="num">3,7%</div><div class="dev dev--pos hide-sm">+7,07%</div></a>
+              <a class="vrow vrow--pos" href="arlen/index.html"><div class="co">Arlen S.A.</div><div class="sub">Odzież</div><div class="num">3,3%</div><div class="dev dev--neg hide-sm">-5,79%</div></a>
             </div>
           </div>
         </div>
@@ -235,7 +231,7 @@
           <div>
             <div class="kicker">Polityka Inwestycyjna</div>
             <h2 class="h2">Zasady budowy portfela</h2>
-            <p class="muted">Wyniki oceniamy wobec portfela referencyjnego 60% WIG i 40% TBSP. Każda pozycja przechodzi wycenę DCF, audyt Komitetu Inwestycyjnego i ilościową optymalizację wag.</p>
+            <p class="muted">Wyniki oceniamy wobec portfela referencyjnego 60% sWIG80 i 40% TBSP. Każda pozycja przechodzi wycenę DCF, audyt Komitetu Inwestycyjnego i ilościową optymalizację wag.</p>
           </div>
           <div class="rows">
             <div class="row"><span class="idx">01</span><div><h3>Analiza fundamentalna DCF i porównawcza</h3><p>Aktualizacja modelu najpóźniej miesiąc po wynikach kwartalnych spółki. Do portfela trafiają spółki z odchyleniem powyżej 20%.</p></div></div>

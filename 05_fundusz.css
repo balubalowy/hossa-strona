@@ -1,6 +1,7 @@
 /* Koncepcja 05: widok Funduszu (karta portfela, indeks wycen, karta spółki, wsparcie). */
 
 .up { color: var(--up-light); }
+.neg { color: #f0b4a4; }
 
 /* Karta portfela w hero */
 .portfolio-card { border: 1px solid var(--line-dark); background: rgba(255, 255, 255, 0.04); padding: 26px; }
