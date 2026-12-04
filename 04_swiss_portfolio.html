@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fundusz Hossa ProCapital — 04 Proformat Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="hossa-3d.css" />
+  <link rel="stylesheet" href="04_swiss_portfolio.css" />
+</head>
+<body>
+  <header class="pf-header">
+    <div class="pf-header-inner">
+      <a href="#" class="pf-brand">
+        <div data-hossa-3d data-size="nav" data-theme="light"></div>
+        <span>Hossa ProCapital</span>
+      </a>
+
+      <ul class="pf-menu">
+        <li><a href="#portfolio">Portfolio Wycen</a></li>
+        <li><a href="#o-nas">O Funduszu</a></li>
+        <li><a href="#kontakt">Wsparcie</a></li>
+      </ul>
+
+      <div style="display:flex;gap:10px;">
+        <a href="index.html" class="pf-btn">← Galeria</a>
+        <a href="mailto:fundusz@hossaprocapital.pl" class="pf-btn solid">Kontakt</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="pf-hero">
+      <div class="wrap">
+        <div class="crumbs">Fundusz Hossa ProCapital » <strong>Portfolio Analiz i Wycen DCF</strong></div>
+        <div class="pf-hero-split">
+          <div>
+            <h1>Portfolio wycen spółek GPW.</h1>
+            <p>
+              Pierwszy w Polsce studencki fundusz inwestujący na rynku kapitałowym. Każdą wycenę traktujemy jak rzetelne case study: model DCF, analiza porównawcza i jawna cena docelowa.
+            </p>
+            <div class="pf-hero-metrics">
+              <div><strong>60 800 zł</strong><span>Aktywa netto (AUM)</span></div>
+              <div><strong>+1,33%</strong><span>Zwrot od startu (+800 zł)</span></div>
+              <div><strong>14 pozycji</strong><span>9 akcji GPW · 2 ETF</span></div>
+            </div>
+          </div>
+
+          <div class="pf-3d-pedestal" aria-label="Kręcące się logo 3D">
+            <div data-hossa-3d data-size="hero" data-theme="light"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="portfolio" class="pf-toolbar">
+      <h2>Wybrane analizy i wyceny DCF (kliknij kafel po szczegóły)</h2>
+      <div class="pf-filters">
+        <button class="pf-filter active" data-cat="all">Wszystkie (8)</button>
+        <button class="pf-filter" data-cat="buy">BUY (&gt;20% upside)</button>
+        <button class="pf-filter" data-cat="tech">Tech &amp; E-commerce</button>
+        <button class="pf-filter" data-cat="consumer">Zdrowie &amp; Detal</button>
+      </div>
+    </div>
+
+    <section class="pf-mosaic">
+      <div class="pf-mosaic-grid" id="pf-grid">
+        <article class="pf-tile" data-cat="buy tech" data-company="Answear.com" data-sector="E-commerce" data-target="41,52 zł" data-price="18,84 zł" data-upside="+120,38%" data-analyst="Kacper Bok">
+          <svg class="pf-spark" viewBox="0 0 200 60" preserveAspectRatio="none"><polyline fill="none" stroke="#304536" stroke-width="2" points="0,52 40,46 80,48 120,32 160,22 200,8"/></svg>
+          <div class="pf-tile-top"><span class="pf-idx">01</span><span class="pf-upside">+120,38%</span></div>
+          <div><h3 class="pf-name">Answear</h3><div class="pf-sector">E-commerce</div></div>
+          <div class="pf-bottom"><div><small>Cel DCF</small>41,52 zł</div><div><small>Kurs</small>18,84 zł</div></div>
+          <div class="pf-more">
+            <div><small>Rekomendacja BUY</small><h4>Answear.com</h4><p>Model DCF platformy fashion e-commerce w regionie CEE. Analityk: Kacper Bok.</p></div>
+            <span class="open-txt">Zobacz kartę spółki →</span>
+          </div>
+        </article>
+
+        <article class="pf-tile" data-cat="buy" data-company="Mirbud S.A." data-sector="Budownictwo" data-target="22,54 zł" data-price="10,70 zł" data-upside="+110,65%" data-analyst="J. Sęk, P. Olszewski">
+          <svg class="pf-spark" viewBox="0 0 200 60" preserveAspectRatio="none"><polyline fill="none" stroke="#304536" stroke-width="2" points="0,48 40,42 80,36 120,34 160,19 200,10"/></svg>
+          <div class="pf-tile-top"><span class="pf-idx">02</span><span class="pf-upside">+110,65%</span></div>
+          <div><h3 class="pf-name">Mirbud</h3><div class="pf-sector">Budownictwo</div></div>
+          <div class="pf-bottom"><div><small>Cel DCF</small>22,54 zł</div><div><small>Kurs</small>10,70 zł</div></div>
+          <div class="pf-more">
+            <div><small>Rekomendacja BUY</small><h4>Mirbud S.A.</h4><p>Analiza backlogu infrastrukturalnego i kubaturowego. Autorzy: J. Sęk, P. Olszewski.</p></div>
+            <span class="open-txt">Zobacz kartę spółki →</span>
+          </div>
+        </article>
+
+        <article class="pf-tile" data-cat="buy tech" data-company="Text S.A." data-sector="Technologia / SaaS" data-target="63,50 zł" data-price="42,28 zł" data-upside="+50,19%" data-analyst="Bartosz Kocjan">
+          <svg class="pf-spark" viewBox="0 0 200 60" preserveAspectRatio="none"><polyline fill="none" stroke="#304536" stroke-width="2" points="0,44 40,40 80,32 120,28 160,20 200,14"/></svg>
+          <div class="pf-tile-top"><span class="pf-idx">03</span><span class="pf-upside">+50,19%</span></div>
+          <div><h3 class="pf-name">Text S.A.</h3><div class="pf-sector">Technologia / SaaS</div></div>
+          <div class="pf-bottom"><div><small>Cel DCF</small>63,50 zł</div><div><small>Kurs</small>42,28 zł</div></div>
+          <div class="pf-more">
+            <div><small>Rekomendacja BUY</small><h4>Text S.A.</h4><p>Wycena wrocławskiej spółki SaaS o globalnym zasięgu B2B. Analityk: Bartosz Kocjan.</p></div>
+            <span class="open-txt">Zobacz kartę spółki →</span>
+          </div>
+        </article>
+
+        <article class="pf-tile" data-cat="buy consumer" data-company="Dino Polska S.A." data-sector="Handel detaliczny" data-target="41,22 zł" data-price="41,30 zł" data-upside="+38,14%" data-analyst="H. Ordyński, P. Kowhanko">
+          <svg class="pf-spark" viewBox="0 0 200 60" preserveAspectRatio="none"><polyline fill="none" stroke="#304536" stroke-width="2" points="0,50 40,44 80,38 120,30 160,24 200,16"/></svg>
+          <div class="pf-tile-top"><span class="pf-idx">04</span><span class="pf-upside">+38,14%</span></div>
+          <div><h3 class="pf-name">Dino Polska</h3><div class="pf-sector">Handel detaliczny</div></div>
+          <div class="pf-bottom"><div><small>Cel DCF</small>41,22 zł</div><div><small>Kurs</small>41,30 zł</div></div>
+          <div class="pf-more">
+            <div><small>Rekomendacja BUY</small><h4>Dino Polska</h4><p>Model roll-outu sieci marketów oraz nakładów CAPEX. Autorzy: H. Ordyński, P. Kowhanko.</p></div>
+            <span class="open-txt">Zobacz kartę spółki →</span>
+          </div>
+        </article>
+
+        <article class="pf-tile" data-cat="buy tech" data-company="Grupa Pracuj S.A." data-sector="HR / Rekrutacja" data-target="60,15 zł" data-price="44,00 zł" data-upside="+32,20%" data-analyst="Mikołaj Łuczak">
+          <svg class="pf-spark" viewBox="0 0 200 60" preserveAspectRatio="none"><polyline fill="none" stroke="#304536" stroke-width="2" points="0,46 40,39 80,35 120,27 160,21 200,18"/></svg>
+          <div class="pf-tile-top"><span class="pf-idx">05</span><span class="pf-upside">+32,20%</span></div>
+          <div><h3 class="pf-name">Pracuj.pl</h3><div class="pf-sector">HR / Rekrutacja</div></div>
+          <div class="pf-bottom"><div><small>Cel DCF</small>60,15 zł</div><div><small>Kurs</small>44,00 zł</div></div>
+          <div class="pf-more">
+            <div><small>Rekomendacja BUY</small><h4>Grupa Pracuj</h4><p>Wycena lidera rynku rekrutacji online w Polsce i regionie DACH. Analityk: Mikołaj Łuczak.</p></div>
+            <span class="open-txt">Zobacz kartę spółki →</span>
+          </div>
+        </article>
+
+        <article class="pf-tile" data-cat="buy consumer" data-company="Diagnostyka S.A." data-sector="Ochrona zdrowia" data-target="224,00 zł" data-price="173,10 zł" data-upside="+29,40%" data-analyst="Bartosz Drobisz">
+          <svg class="pf-spark" viewBox="0 0 200 60" preserveAspectRatio="none"><polyline fill="none" stroke="#304536" stroke-width="2" points="0,49 40,42 80,34 120,29 160,22 200,15"/></svg>
+          <div class="pf-tile-top"><span class="pf-idx">06</span><span class="pf-upside">+29,40%</span></div>
+          <div><h3 class="pf-name">Diagnostyka</h3><div class="pf-sector">Ochrona zdrowia</div></div>
+          <div class="pf-bottom"><div><small>Cel DCF</small>224,00 zł</div><div><small>Kurs</small>173,10 zł</div></div>
+          <div class="pf-more">
+            <div><small>Rekomendacja BUY</small><h4>Diagnostyka S.A.</h4><p>Model Three-Statement + DCF sieci laboratoriów medycznych. Analityk: Bartosz Drobisz.</p></div>
+            <span class="open-txt">Zobacz kartę spółki →</span>
+          </div>
+        </article>
+
+        <article class="pf-tile" data-cat="consumer" data-company="Voxel S.A." data-sector="Diagnostyka medyczna" data-target="132,00 zł" data-price="114,20 zł" data-upside="+15,59%" data-analyst="Kacper Bok">
+          <svg class="pf-spark" viewBox="0 0 200 60" preserveAspectRatio="none"><polyline fill="none" stroke="#304536" stroke-width="2" points="0,42 40,38 80,36 120,31 160,26 200,22"/></svg>
+          <div class="pf-tile-top"><span class="pf-idx">07</span><span class="pf-upside">+15,59%</span></div>
+          <div><h3 class="pf-name">Voxel</h3><div class="pf-sector">Diagnostyka medyczna</div></div>
+          <div class="pf-bottom"><div><small>Cel DCF</small>132,00 zł</div><div><small>Kurs</small>114,20 zł</div></div>
+          <div class="pf-more">
+            <div><small>Obserwacja</small><h4>Voxel S.A.</h4><p>Analiza pracowni diagnostyki obrazowej i medycyny nuklearnej. Analityk: Kacper Bok.</p></div>
+            <span class="open-txt">Zobacz kartę spółki →</span>
+          </div>
+        </article>
+
+        <article class="pf-tile" data-cat="tech" data-company="Vercom S.A." data-sector="Technologia / CPaaS" data-target="148,00 zł" data-price="118,50 zł" data-upside="+6,47%" data-analyst="Kamil Klotzek">
+          <svg class="pf-spark" viewBox="0 0 200 60" preserveAspectRatio="none"><polyline fill="none" stroke="#304536" stroke-width="2" points="0,40 40,37 80,39 120,33 160,29 200,26"/></svg>
+          <div class="pf-tile-top"><span class="pf-idx">08</span><span class="pf-upside">+6,47%</span></div>
+          <div><h3 class="pf-name">Vercom</h3><div class="pf-sector">Technologia</div></div>
+          <div class="pf-bottom"><div><small>Cel DCF</small>148,00 zł</div><div><small>Kurs</small>118,50 zł</div></div>
+          <div class="pf-more">
+            <div><small>Obserwacja</small><h4>Vercom S.A.</h4><p>Analiza dostawcy usług komunikacji chmurowej CPaaS. Analityk: Kamil Klotzek.</p></div>
+            <span class="open-txt">Zobacz kartę spółki →</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="o-nas" class="pf-about">
+      <div class="wrap about-grid">
+        <div>
+          <h2>28 lat Koła Naukowego Hossa ProCapital na UE we Wrocławiu.</h2>
+          <p style="color:var(--muted);">
+            Alokację portfela opieramy o strukturę SAA (70% akcje / 30% dług), model Risk Parity (wRP) oraz Blacka-Littermana. Nad jakością wycen czuwa Komitet Inwestycyjny oraz Komisja Rewizyjna.
+          </p>
+        </div>
+        <div class="about-table" id="kontakt">
+          <div class="about-row"><strong>Partnerzy</strong><span>KDPW, Fundacja GPW, BNY, Beta ETF, Trade Republic, Innocap</span></div>
+          <div class="about-row"><strong>Komisja Rewizyjna</strong><span>prof. Marek Pauka, prof. Krzysztof Piontek, prof. Aleksander Mercik</span></div>
+          <div class="about-row"><strong>Komitet Inwestycyjny</strong><span>Bartosz Kocjan, Kacper Bok, Michał Janicki</span></div>
+          <div class="about-row"><strong>Darowizny (PLN)</strong><span style="font-family:var(--mono);">70 2530 0008 2041 1085 8617 0001</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pf-footer">
+    <div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+      <span>Zastrzeżenie: Fundusz Hossa ProCapital nie jest funduszem inwestycyjnym w rozumieniu ustawy z 27 maja 2004 r. Projekt ma charakter edukacyjny.</span>
+      <span><a href="01_editorial_prestige.html">01 Editorial</a> · <a href="02_bento_fintech.html">02 Quant</a> · <a href="03_corporate_grid.html">03 Institutional</a></span>
+    </div>
+  </footer>
+
+  <div class="modal-bg" id="modal">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:start;">
+        <div>
+          <span style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--sage);" id="m-sec">-</span>
+          <h3 style="font-family:var(--head);font-size:1.65rem;color:var(--hossa-dark);" id="m-title">-</h3>
+        </div>
+        <button id="m-close" style="background:none;border:1px solid var(--line);width:32px;height:32px;cursor:pointer;">✕</button>
+      </div>
+      <p id="m-desc" style="font-size:0.92rem;color:var(--muted);margin-top:12px;"></p>
+      <div class="modal-nums">
+        <div><small>Cel DCF</small><strong id="m-target">-</strong></div>
+        <div><small>Kurs</small><strong id="m-price">-</strong></div>
+        <div><small>Upside</small><strong id="m-up" style="color:#197a45;">-</strong></div>
+      </div>
+      <div style="font-size:0.84rem;color:var(--muted);">Analityk: <strong id="m-an" style="color:var(--hossa-dark);">-</strong></div>
+    </div>
+  </div>
+
+  <script src="hossa-3d.js"></script>
+  <script>
+    const filters = document.querySelectorAll('.pf-filter');
+    const tiles = document.querySelectorAll('.pf-tile');
+    filters.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filters.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const c = btn.dataset.cat;
+        tiles.forEach(t => {
+          t.style.display = (c === 'all' || (t.dataset.cat || '').includes(c)) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    const modal = document.getElementById('modal');
+    tiles.forEach(t => {
+      t.addEventListener('click', () => {
+        document.getElementById('m-sec').textContent = t.dataset.sector;
+        document.getElementById('m-title').textContent = t.dataset.company;
+        document.getElementById('m-target').textContent = t.dataset.target;
+        document.getElementById('m-price').textContent = t.dataset.price;
+        document.getElementById('m-up').textContent = t.dataset.upside;
+        document.getElementById('m-an').textContent = t.dataset.analyst;
+        document.getElementById('m-desc').textContent = t.querySelector('.pf-more p').textContent;
+        modal.classList.add('open');
+      });
+    });
+    document.getElementById('m-close').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+  </script>
+</body>
+</html>

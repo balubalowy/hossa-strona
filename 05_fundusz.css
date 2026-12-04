@@ -1,0 +1,119 @@
+/* Koncepcja 05: widok Funduszu (karta portfela, indeks wycen, karta spółki, wsparcie). */
+
+.up { color: var(--up-light); }
+
+/* Karta portfela w hero */
+.portfolio-card { border: 1px solid var(--line-dark); background: rgba(255, 255, 255, 0.04); padding: 26px; }
+.pc-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font: 0.68rem var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: #9fb3a6; padding-bottom: 18px; border-bottom: 1px solid var(--line-dark); }
+.pc-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 20px 0; }
+.pc-kpis small { display: block; font-size: 0.7rem; color: #9fb3a6; margin-bottom: 4px; }
+.pc-kpis strong { font: 600 1.2rem var(--mono); }
+
+.pc-chart { min-height: 140px; display: grid; place-items: center; border: 1px dashed var(--line-dark); margin-bottom: 20px; }
+.pc-chart svg { width: 100%; height: 140px; display: block; }
+.pc-chart.has-data { border: none; place-items: stretch; }
+.chart-state { font-size: 0.8rem; color: #9fb3a6; text-align: center; padding: 16px; }
+.chart-state--error { color: #f0b4a4; }
+.chart-legend { display: flex; gap: 16px; font-size: 0.72rem; color: #9fb3a6; margin-top: 8px; }
+.chart-legend i { display: inline-block; width: 14px; height: 2px; margin-right: 6px; vertical-align: middle; background: var(--up-light); }
+.chart-legend i.bench { background: rgba(255, 255, 255, 0.45); }
+
+.saa-bar { display: flex; height: 30px; font: 600 0.72rem var(--mono); }
+.saa-bar span { display: flex; align-items: center; padding: 0 10px; white-space: nowrap; }
+.saa-eq { flex: 7; background: var(--up-light); color: var(--forest-950); }
+.saa-bond { flex: 3; background: rgba(255, 255, 255, 0.16); color: var(--white); }
+.saa small { display: block; font-size: 0.72rem; color: #9fb3a6; margin-top: 8px; }
+
+/* Indeks wycen i lista pozycji */
+.index-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 24px; }
+.mode-tabs { display: flex; border: 1px solid var(--line); }
+.m-tab { background: var(--white); border: none; padding: 10px 18px; font: 600 0.84rem var(--sans); color: var(--ink-soft); cursor: pointer; }
+.m-tab.active { background: var(--forest); color: var(--white); }
+
+.filter-bar { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.filter-tabs { display: flex; gap: 20px; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+.f-tab {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  padding: 8px 2px;
+  font: 600 0.86rem var(--sans);
+  color: var(--sage);
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+.f-tab.active, .f-tab:hover { color: var(--forest-950); border-bottom-color: var(--forest); }
+.sort-btn { background: none; border: 1px solid var(--line); padding: 7px 14px; font: 600 0.78rem var(--mono); color: var(--forest-950); cursor: pointer; }
+.sort-btn:hover { border-color: var(--forest); }
+.hint { font-size: 0.8rem; color: var(--sage); margin-bottom: 20px; }
+
+.val-index { border-top: 1px solid var(--forest-950); }
+.vrow {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr 0.9fr 0.9fr 0.9fr 1.2fr;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  transition: background 0.22s var(--ease), color 0.22s var(--ease);
+}
+.vrow--pos { grid-template-columns: 1.6fr 1.4fr 1fr 0.9fr; cursor: default; }
+.vrow--head { cursor: default; background: var(--paper-alt); padding: 14px 24px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--sage); }
+.vrow[hidden] { display: none; }
+.vrow:not(.vrow--head):not(.vrow--pos):hover, .vrow:not(.vrow--head):not(.vrow--pos):focus-visible { background: var(--forest); color: var(--white); outline: none; }
+.vrow:not(.vrow--head):not(.vrow--pos):hover .sub, .vrow:not(.vrow--head):not(.vrow--pos):focus-visible .sub { color: var(--light-soft); }
+.vrow:not(.vrow--head):not(.vrow--pos):hover .dev--pos, .vrow:not(.vrow--head):not(.vrow--pos):focus-visible .dev--pos { color: var(--up-light); }
+.vrow:not(.vrow--head):not(.vrow--pos):hover .tkr, .vrow:not(.vrow--head):not(.vrow--pos):focus-visible .tkr { color: var(--light-soft); }
+
+.co { font-family: var(--serif); font-size: 1.5rem; line-height: 1.1; }
+.tkr { font: 600 0.72rem var(--mono); color: var(--sage); margin-left: 6px; }
+.sub { font-size: 0.82rem; color: var(--ink-soft); }
+.num { font: 600 0.94rem var(--mono); }
+.dev { font: 700 0.94rem var(--mono); }
+.dev--pos { color: var(--up); }
+.dev--neg { color: #9c2b2e; }
+.empty-state { padding: 40px 24px; text-align: center; color: var(--ink-soft); border-bottom: 1px solid var(--line); }
+
+/* Karta spółki (natywny <dialog>) */
+.co-dialog { margin: auto; width: min(520px, calc(100% - 32px)); border: 1px solid var(--line); padding: 36px; background: var(--white); color: var(--ink); }
+.co-dialog::backdrop { background: rgba(17, 28, 21, 0.55); backdrop-filter: blur(3px); }
+.co-dialog small { font: 0.7rem var(--mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--sage); }
+.co-dialog h3 { font-family: var(--serif); font-weight: 400; font-size: 2.2rem; line-height: 1.1; color: var(--forest-950); margin: 6px 0 22px; }
+.co-dialog p { font-size: 0.94rem; color: var(--ink-soft); }
+.co-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+.co-grid div { padding: 16px 0; }
+.co-grid strong { display: block; font: 600 1.1rem var(--mono); color: var(--forest-950); margin-top: 4px; }
+.co-grid strong.up { color: var(--up); }
+.co-close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border: 1px solid var(--line); background: none; font-size: 1.3rem; cursor: pointer; color: var(--ink-soft); }
+.co-close:hover { border-color: var(--forest); color: var(--forest-950); }
+
+/* Partnerzy */
+.partners { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.partners div { padding: 28px 12px; text-align: center; font-weight: 700; font-size: 0.92rem; color: var(--sage); background: var(--white); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: color 0.2s, background 0.2s; }
+.partners div:hover { color: var(--forest-950); background: var(--paper-alt); }
+
+/* Wsparcie z kopiowaniem IBAN */
+.donate { background: var(--forest-950); color: var(--white); padding: 88px 0; }
+.donate-box { border: 1px solid var(--line-dark); padding: 32px; }
+.donate-box small { display: block; font: 0.68rem var(--mono); text-transform: uppercase; letter-spacing: 0.14em; color: #9bb1a2; margin-bottom: 4px; }
+.donate-val { font-weight: 600; margin-bottom: 18px; }
+.donate-val--soft { font-weight: 400; font-size: 0.9rem; color: var(--light-soft); margin-bottom: 0; }
+.iban-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.iban { font: 1.08rem var(--mono); }
+.copy-status { min-height: 22px; font-size: 0.78rem; color: var(--up-light); margin: 6px 0 12px; }
+.copy-status.error { color: #f0b4a4; }
+
+@media (max-width: 1024px) {
+  .vrow { grid-template-columns: 1.6fr 1fr 1fr; }
+  .vrow .hide-sm { display: none; }
+}
+
+@media (max-width: 640px) {
+  .pc-kpis, .co-grid { grid-template-columns: 1fr 1fr; }
+  .partners { grid-template-columns: repeat(2, 1fr); }
+  .vrow { padding: 16px 12px; gap: 10px; }
+  .co { font-size: 1.2rem; }
+  .co-dialog { padding: 28px 22px; }
+}

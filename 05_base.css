@@ -1,0 +1,199 @@
+/* Koncepcja 05: KNRK Hossa ProCapital - baza, nawigacja, logowanie. */
+:root {
+  --forest-950: #111c15;
+  --forest-900: #1a2a20;
+  --forest: #304536;
+  --sage: #5d6c61;
+  --paper: #f9faf8;
+  --paper-alt: #f0f2ef;
+  --white: #ffffff;
+  --line: #d8ded9;
+  --line-dark: rgba(255, 255, 255, 0.14);
+  --ink: #141a16;
+  --ink-soft: #566159;
+  --light-soft: #c5d4ca;
+  --up: #1c7844;
+  --up-light: #84e4ae;
+  --warn: #9a6a12;
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --maxw: 1320px;
+  --pad: 40px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+
+body {
+  font-family: var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--up); outline-offset: 3px; }
+.sprite { position: absolute; width: 0; height: 0; }
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--pad); }
+
+/* Typografia: line-height >= 1.04, żeby ogonki polskich znaków się nie stykały */
+.h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(3rem, 6.2vw, 5.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  margin-bottom: 28px;
+}
+.h1 em { font-style: italic; color: var(--up-light); }
+.h1--md { font-size: clamp(2.6rem, 4.8vw, 4.2rem); }
+
+.h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--forest-950);
+  margin-bottom: 24px;
+}
+.h2--light { color: var(--white); }
+
+.kicker {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--sage);
+  margin-bottom: 16px;
+}
+.kicker--light { color: var(--up-light); }
+
+.lead { font-size: 1.04rem; line-height: 1.72; color: var(--ink-soft); max-width: 580px; }
+.lead--light { color: var(--light-soft); }
+.muted { color: var(--ink-soft); }
+.small { font-size: 0.86rem; margin-top: 18px; }
+
+/* Przyciski */
+.btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 34px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 0.86rem var(--sans);
+  padding: 12px 22px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+.btn-light { background: var(--white); color: var(--forest-950); }
+.btn-light:hover { background: var(--paper-alt); }
+.btn-outline-light { border-color: rgba(255, 255, 255, 0.35); color: var(--white); }
+.btn-outline-light:hover { border-color: var(--white); background: rgba(255, 255, 255, 0.06); }
+.btn-dark { background: var(--forest); color: var(--white); }
+.btn-dark:hover { background: var(--forest-950); }
+.btn-sm { padding: 8px 14px; font-size: 0.8rem; }
+
+/* Górna belka i nawigacja zakładek */
+.topbar { background: var(--forest-950); color: #9fb3a6; font-size: 0.76rem; }
+.topbar-inner { display: flex; justify-content: space-between; gap: 16px; padding-top: 9px; padding-bottom: 9px; flex-wrap: wrap; }
+.topbar a { color: var(--white); }
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(249, 250, 248, 0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 74px; }
+
+.brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.brand-logo { width: 38px; height: 38px; color: var(--forest); }
+.brand-name { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-name strong { font-size: 0.94rem; color: var(--forest-950); }
+.brand-name span { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sage); }
+
+.nav-tabs { display: flex; align-items: stretch; height: 100%; gap: 4px; }
+.nav-tabs a {
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+.nav-tabs a:hover { color: var(--forest-950); }
+.nav-tabs a.active { color: var(--forest-950); border-bottom-color: var(--forest); }
+
+/* Strefa intranetu i przyciski logowania */
+body.is-guest .intranet-only { display: none; }
+body.is-auth #open-login { display: none; }
+.auth-btn {
+  align-self: center;
+  margin-left: 10px;
+  padding: 8px 14px;
+  font: 600 0.8rem var(--sans);
+  background: var(--forest);
+  color: var(--white);
+  border: 1px solid var(--forest);
+  cursor: pointer;
+}
+.auth-btn--out { background: transparent; color: var(--forest-950); border-color: var(--line); }
+.auth-btn:hover { opacity: 0.88; }
+
+.login-form { display: flex; flex-direction: column; gap: 14px; margin-top: 18px; }
+.login-form label { display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem; font-weight: 600; color: var(--forest-950); }
+.login-form input { padding: 10px 12px; border: 1px solid var(--line); font: 0.94rem var(--sans); }
+.login-err { min-height: 20px; font-size: 0.82rem; color: #9c2b2e; }
+
+.nav-burger { display: none; background: none; border: 1px solid var(--line); width: 44px; height: 44px; cursor: pointer; flex-direction: column; justify-content: center; align-items: center; gap: 5px; }
+.nav-burger span { display: block; width: 18px; height: 2px; background: var(--forest-950); transition: transform 0.25s var(--ease), opacity 0.2s; }
+.nav-burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Widoki działów: jednorazowe, delikatne wejście */
+.view { animation: viewIn 0.45s var(--ease); }
+@keyframes viewIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.site-footer { background: var(--forest-950); color: #9fb3a6; font-size: 0.82rem; padding: 48px 0 36px; }
+.site-footer strong, .site-footer a { color: var(--white); }
+.footer-row { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-bottom: 22px; border-bottom: 1px solid var(--line-dark); margin-bottom: 20px; }
+
+@media (max-width: 1100px) {
+  .nav-burger { display: flex; }
+  .nav-tabs {
+    position: absolute;
+    top: 74px;
+    left: 0;
+    right: 0;
+    height: auto;
+    flex-direction: column;
+    gap: 0;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    display: none;
+  }
+  .nav-tabs.open { display: flex; }
+  .nav-tabs a { padding: 16px var(--pad); border-bottom: 1px solid var(--line); border-left: 3px solid transparent; }
+  .nav-tabs a.active { border-bottom-color: var(--line); border-left-color: var(--forest); background: var(--paper-alt); }
+  .auth-btn { align-self: flex-start; margin: 14px var(--pad); }
+}
+
+@media (max-width: 640px) {
+  :root { --pad: 20px; }
+  .topbar-inner span:first-child { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view { animation: none; }
+  html { scroll-behavior: auto; }
+}

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hossa ProCapital — Przegląd 4 projektów strony funduszu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="hossa-3d.css" />
+  <style>
+    :root {
+      --forest: #304536;
+      --forest-deep: #152119;
+      --sage: #5d6c61;
+      --bg: #f6f7f5;
+      --white: #ffffff;
+      --line: #d6ddd8;
+      --ink: #141a16;
+      --muted: #566159;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1360px; margin: 0 auto; padding: 36px 32px 72px; }
+
+    .gal-head {
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 40px 44px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--sage);
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      font-size: clamp(2.4rem, 4.4vw, 3.6rem);
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      color: var(--forest-deep);
+      margin-bottom: 14px;
+    }
+    .lead { color: var(--muted); max-width: 620px; font-size: 0.96rem; }
+    .swatches {
+      display: flex;
+      gap: 8px;
+      margin-top: 22px;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--sage);
+    }
+    .swatch { width: 24px; height: 24px; border: 1px solid rgba(0,0,0,0.12); }
+
+    .head-3d {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-left: 1px solid var(--line);
+      padding-left: 24px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      margin-bottom: 28px;
+    }
+    .card {
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+    }
+    .frame-wrap {
+      position: relative;
+      height: 310px;
+      background: #eaefec;
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .frame-wrap iframe {
+      width: 1280px;
+      height: 820px;
+      border: none;
+      transform: scale(0.49);
+      transform-origin: top left;
+      pointer-events: none;
+    }
+    .card-body {
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 18px;
+    }
+    .card-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--sage);
+      margin-bottom: 6px;
+    }
+    .card-body h2 {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      font-size: 1.85rem;
+      line-height: 1.08;
+      color: var(--forest-deep);
+      margin-bottom: 8px;
+    }
+    .card-body p { font-size: 0.9rem; color: var(--muted); }
+    .btn-open {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 18px;
+      background: var(--forest);
+      color: var(--white);
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .btn-open:hover { background: var(--forest-deep); }
+    .card--wide { grid-column: 1 / -1; }
+
+    @media (max-width: 960px) {
+      .gal-head, .grid { grid-template-columns: 1fr; }
+      .head-3d { border-left: none; border-top: 1px solid var(--line); padding: 24px 0 0; }
+      .frame-wrap iframe { transform: scale(0.35); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="gal-head">
+      <div>
+        <div class="kicker">Fundusz Hossa ProCapital · Prezentacja makiet HTML/CSS</div>
+        <h1>Cztery kierunki wizualne strony funduszu.</h1>
+        <p class="lead">
+          Wersja oczyszczona ze schematów AI: architektoniczne linie 1px, wyrafinowana typografia, autentyczne dane z Polityki Inwestycyjnej i bazy wycen oraz wielowarstwowe, obracające się w 3D godło Hossa ProCapital (reaguje także na ruch kursora).
+        </p>
+        <div class="swatches">
+          <span class="swatch" style="background:#152119;"></span>
+          <span class="swatch" style="background:#304536;"></span>
+          <span class="swatch" style="background:#5D6C61;"></span>
+          <span class="swatch" style="background:#F6F7F5;"></span>
+          <span class="swatch" style="background:#FFFFFF;"></span>
+          <span style="margin-left:8px;">Paleta hossowa: #304536 / #5D6C61 / biel i szarości</span>
+        </div>
+      </div>
+
+      <div class="head-3d">
+        <div data-hossa-3d data-size="md" data-theme="light"></div>
+        <div style="margin-top:20px;font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--sage);text-transform:uppercase;letter-spacing:0.1em;">
+          Emblemat 3D (najedź kursorem)
+        </div>
+      </div>
+    </header>
+
+    <section class="grid">
+      <article class="card card--wide">
+        <div class="frame-wrap">
+          <iframe src="05_hossa_kolo.html" title="Koncepcja 05 Koło i działy"></iframe>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-num">05 · KOŁO I INTRANET DZIAŁÓW (01 + 03)</div>
+            <h2>Publiczna strona Koła + intranet działów po zalogowaniu</h2>
+            <p>Ciemne otwarcie z 03 i typografia z 01. Publicznie: Koło, Fundusz (Lista pozycji i Case Studies wg Słownika funduszu) i Rekrutacja. Po zalogowaniu (demo): zakładki Nauki, Projektów, PR, Marketingu, Finansów i HR.</p>
+          </div>
+          <a href="05_hossa_kolo.html" class="btn-open"><span>Otwórz Koncepcję 05</span><span>→</span></a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="frame-wrap">
+          <iframe src="01_editorial_prestige.html" title="Koncepcja 01 Editorial Prestige"></iframe>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-num">01 · EDITORIAL PRESTIGE</div>
+            <h2>Szwajcarski edytorial w stylu Witolda 3840</h2>
+            <p>Duża typografia szeryfowa (Instrument Serif), subtelne papierowe ziarno, obracające się 3D logo w otwarciu, płynący pasek wycen GPW oraz redakcyjny indeks spółek z podświetleniem całego wiersza.</p>
+          </div>
+          <a href="01_editorial_prestige.html" class="btn-open"><span>Otwórz Koncepcję 01</span><span>→</span></a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="frame-wrap">
+          <iframe src="02_bento_fintech.html" title="Koncepcja 02 Quant Workspace"></iframe>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-num">02 · QUANT WORKSPACE</div>
+            <h2>Architektoniczny terminal i sortowalny screener</h2>
+            <p>Ostra siatka 1px inspirowana nowoczesnymi platformami B2B, interaktywny wykres z krzyżykiem śledzącym kursor, kręcące się 3D logo w ciemnozielonym oknie i sortowalna po kliknięciu tabela wycen DCF.</p>
+          </div>
+          <a href="02_bento_fintech.html" class="btn-open"><span>Otwórz Koncepcję 02</span><span>→</span></a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="frame-wrap">
+          <iframe src="03_corporate_grid.html" title="Koncepcja 03 Institutional Endowment"></iframe>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-num">03 · INSTITUTIONAL ENDOWMENT</div>
+            <h2>Standard europejskiego funduszu i uczelni</h2>
+            <p>Monumentalne ciemnozielone otwarcie z białym logo 3D, pasek partnerów instytucjonalnych, zakładki ładu korporacyjnego (Polityka / Komisja Rewizyjna UEW / Statut) oraz sekcja rekrutacji.</p>
+          </div>
+          <a href="03_corporate_grid.html" class="btn-open"><span>Otwórz Koncepcję 03</span><span>→</span></a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="frame-wrap">
+          <iframe src="04_swiss_portfolio.html" title="Koncepcja 04 Proformat Showcase"></iframe>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-num">04 · PROFORMAT SHOWCASE</div>
+            <h2>Mozaika wycen w stylu proformat.pl/portfolio</h2>
+            <p>Bezszwowa siatka 4-kolumnowa 1px z mikrowykresami w tle kafli, zieloną kurtyną (.pf-more) po najechaniu myszką, filtrami branżowymi, modalem karty spółki i logo 3D w banerze.</p>
+          </div>
+          <a href="04_swiss_portfolio.html" class="btn-open"><span>Otwórz Koncepcję 04</span><span>→</span></a>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <script src="hossa-3d.js"></script>
+</body>
+</html>

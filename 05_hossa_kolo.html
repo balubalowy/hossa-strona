@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KNRK Hossa ProCapital - Koło i Fundusz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="05_base.css" />
+  <link rel="stylesheet" href="05_sections.css" />
+  <link rel="stylesheet" href="05_fundusz.css" />
+</head>
+<body class="is-guest">
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="hossa-logo" viewBox="0 0 500 500">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="9.5">
+        <g transform="matrix(1.598 0 0 1.598 254 253.03)"><path d="M 34.82 -124.4 L -86.45 -124.4 L -86.45 124.4 L 86.45 124.4 L 86.45 -124.4 z"/></g>
+        <g transform="matrix(1.598 0 0 1.598 230.52 254)"><path d="M -17.59 -124.26 L -67.99 -73.68 C -68.45 -73.22 -68.68 -72.57 -68.61 -71.91 C -68.54 -71.26 -68.17 -70.67 -67.61 -70.32 L -20.64 -40.51 C -20.12 -40.18 -19.54 -39.97 -18.93 -39.89 L -16.46 -39.58 L 23.06 -34.23 L 21.45 -21.72 L 19.42 -6.02 C 19.32 -5.22 19.45 -4.41 19.79 -3.68 L 47.7 55.92 C 48.04 56.64 48.21 57.42 48.21 58.21 L 48.21 88.65 C 48.21 89.45 48.43 90.23 48.84 90.92 L 68.62 124.26"/></g>
+        <g transform="matrix(1.598 0 0 1.598 183.29 122.28)"><path d="M 12.57 -42.41 L -12.26 12.18 C -12.8 13.36 -12.62 14.75 -11.79 15.75 L 10.23 42.41"/></g>
+        <g transform="matrix(1.598 0 0 1.598 297.4 91.38)"><path d="M -59.02 -23.58 L -54.79 14.97 C -54.62 16.46 -53.45 17.64 -51.96 17.81 L -1.27 23.54 C -0.38 23.64 0.51 23.51 1.33 23.15 L 59.02 -2.18"/></g>
+        <g transform="matrix(1.613 0 0 1.578 301.96 178.38)"><path d="M -55.53 -37.5 L 6.15 -3.86 C 6.34 -3.76 6.52 -3.63 6.68 -3.49 L 55.53 37.5"/></g>
+        <g transform="matrix(1.558 0 0 1.586 325.38 252.25)"><path d="M 40.75 -9.48 L 40.08 -9.47 L -9.92 9.18 C -11.11 9.62 -12.43 9.57 -13.59 9.04 L -40.75 -3.49"/></g>
+        <g transform="matrix(1.598 0 0 1.598 349.68 317.18)"><path d="M 26.12 -50.33 L -3.33 31.26 C -3.5 31.72 -3.79 32.13 -4.17 32.44 L -26.12 50.33"/></g>
+        <g transform="matrix(1.598 0 0 1.598 367.43 409.4)"><path d="M -14.53 -26.08 L 14.53 26.08"/></g>
+        <g transform="matrix(3.796 0 0 3.796 289.52 186.01)"><path stroke-width="4.2" d="M -5.86 3.51 L 5.86 -3.51"/></g>
+      </g>
+    </symbol>
+  </svg>
+
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <span>Koło Naukowe Rynków Kapitałowych · Uniwersytet Ekonomiczny we Wrocławiu</span>
+      <span><a href="index.html">Galeria makiet</a> · <a href="https://hossaprocapital.pl/">hossaprocapital.pl</a></span>
+    </div>
+  </div>
+
+  <header class="site-nav">
+    <div class="wrap nav-inner">
+      <a href="#start" class="brand">
+        <svg class="brand-logo" aria-hidden="true"><use href="#hossa-logo" /></svg>
+        <span class="brand-name"><strong>Hossa ProCapital</strong><span>KNRK · UEW · od 1997</span></span>
+      </a>
+      <button class="nav-burger" id="nav-burger" aria-label="Otwórz menu" aria-expanded="false" aria-controls="nav-tabs">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-tabs" id="nav-tabs" aria-label="Nawigacja główna">
+        <a href="#start" data-tab="start">Koło</a>
+        <a href="#fundusz" data-tab="fundusz">Fundusz</a>
+        <a href="#rekrutacja" data-tab="rekrutacja">Rekrutacja</a>
+        <a href="#nauka" data-tab="nauka" class="intranet-only">Nauka</a>
+        <a href="#projekty" data-tab="projekty" class="intranet-only">Projekty</a>
+        <a href="#pr" data-tab="pr" class="intranet-only">PR</a>
+        <a href="#marketing" data-tab="marketing" class="intranet-only">Marketing</a>
+        <a href="#finanse" data-tab="finanse" class="intranet-only">Finanse</a>
+        <a href="#hr" data-tab="hr" class="intranet-only">HR</a>
+        <button type="button" class="auth-btn" id="open-login">Zaloguj</button>
+        <button type="button" class="auth-btn auth-btn--out intranet-only" id="logout-btn">Wyloguj</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ PUBLICZNE: KOŁO (START) ============ -->
+    <section class="view" id="view-start" data-view="start">
+      <div class="hero-dark">
+        <div class="wrap hero-grid">
+          <div>
+            <div class="kicker kicker--light">Koło Naukowe Rynków Kapitałowych · Wrocław</div>
+            <h1 class="h1">Inwestujemy.<br />Uczymy się.<br /><em>Tworzymy wartość.</em></h1>
+            <p class="lead lead--light">Studenci Uniwersytetu Ekonomicznego we Wrocławiu, którzy od 1997 roku uczą się rynku kapitałowego w praktyce: od środowych wykładów z ekspertami po analizy spółek i zarządzanie portfelem funduszu na GPW.</p>
+            <div class="btn-row">
+              <a href="#fundusz" class="btn btn-light">Fundusz Hossy</a>
+              <a href="#rekrutacja" class="btn btn-outline-light">Dołącz do Koła</a>
+            </div>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><strong>1997</strong><span>Rok założenia Koła na UEW</span></div>
+            <div class="hero-stat"><strong>137</strong><span>Aktywnych członków</span></div>
+            <div class="hero-stat"><strong>500+</strong><span>Alumnów w bankowości, funduszach i M&amp;A</span></div>
+            <div class="hero-stat"><strong>6 + 1</strong><span>Działów Koła i Fundusz</span></div>
+          </div>
+        </div>
+      </div>
+
+      <section class="sec">
+        <div class="wrap">
+          <div class="kicker">Działalność publiczna</div>
+          <h2 class="h2">Czym zajmuje się Koło.</h2>
+          <div class="tiles">
+            <article class="tile"><span class="idx">Fundusz</span><h3>Student Managed Investment Fund</h3><p>Pierwszy w Polsce studencki fundusz inwestujący na rynku kapitałowym z jawnymi analizami Case Study.</p></article>
+            <article class="tile"><span class="idx">Spotkania</span><h3>Spotkania Środowe</h3><p>Otwarte wykłady i warsztaty z praktykami rynku dla studentów zainteresowanych inwestowaniem.</p></article>
+            <article class="tile"><span class="idx">Media</span><h3>Hossa ProCapital Podcast</h3><p>Rozmowy o biznesie, rynkach finansowych i analizie spółek na Spotify oraz YouTube.</p></article>
+            <article class="tile"><span class="idx">Strefa członka</span><h3>Intranet działów</h3><p>Po zalogowaniu członkowie mają dostęp do zakładek Nauki, Projektów, PR, Marketingu, Finansów i HR.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec sec--paper">
+        <div class="wrap split">
+          <div>
+            <div class="kicker">Kadencja 2026/2027</div>
+            <h2 class="h2">Zarząd Stowarzyszenia.</h2>
+            <p class="muted">Każdy członek Zarządu odpowiada za jeden dział. Fundusz ma własny Komitet Inwestycyjny i nadzór Komisji Rewizyjnej UEW.</p>
+          </div>
+          <div class="people">
+            <div class="person"><span class="avatar">SS</span><div><strong>Szymon Staśkowiak</strong><span>Prezes · Projekty</span></div></div>
+            <div class="person"><span class="avatar">NW</span><div><strong>Nikola Wąsowska</strong><span>Finanse i Administracja</span></div></div>
+            <div class="person"><span class="avatar">JG</span><div><strong>Jan Guenther</strong><span>Nauka</span></div></div>
+            <div class="person"><span class="avatar">PO</span><div><strong>Piotr Olszewski</strong><span>Marketing</span></div></div>
+            <div class="person"><span class="avatar">KK</span><div><strong>Kamil Kościcki</strong><span>PR</span></div></div>
+            <div class="person"><span class="avatar">AF</span><div><strong>Andreas Frączek</strong><span>HR</span></div></div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============ PUBLICZNE (+ WARSTWA INTRANET): FUNDUSZ ============ -->
+    <section class="view" id="view-fundusz" data-view="fundusz" hidden>
+      <div class="hero-dark hero-dark--short">
+        <div class="wrap hero-grid">
+          <div>
+            <div class="kicker kicker--light">Student Managed Investment Fund · UEW</div>
+            <h1 class="h1 h1--md">Fundusz Hossa ProCapital.</h1>
+            <p class="lead lead--light">Pierwszy w Polsce studencki fundusz inwestujący na rynku kapitałowym. Studenci przygotowują modele DCF i porównawcze, bronią analiz przed Komitetem Inwestycyjnym i publikują Case Studies.</p>
+            <div class="btn-row">
+              <a href="#pozycje-i-wyceny" class="btn btn-light">Pozycje i Case Studies →</a>
+              <a href="#wsparcie" class="btn btn-outline-light">Wesprzyj fundusz</a>
+            </div>
+          </div>
+          <aside class="portfolio-card" aria-label="Podsumowanie portfela">
+            <div class="pc-head"><span>Portfel funduszu</span><span>Benchmark 60% WIG / 40% TBSP</span></div>
+            <div class="pc-kpis">
+              <div><small>Aktywa netto (AUM)</small><strong>60 800 PLN</strong></div>
+              <div><small>Zwrot od startu</small><strong class="up">+1,33%</strong></div>
+              <div><small>Zatwierdzone analizy</small><strong>12</strong></div>
+            </div>
+            <div class="pc-chart" id="perf-chart" aria-live="polite"></div>
+            <div class="saa">
+              <div class="saa-bar"><span class="saa-eq">Akcje 70%</span><span class="saa-bond">Skarbowe 30%</span></div>
+              <small>Alokacja strategiczna (SAA) wg Polityki Inwestycyjnej</small>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Seria do wykresu: pusta tablica pokazuje stan "brak danych" bez zmyślania krzywej -->
+      <script type="application/json" id="perf-data">{ "labels": [], "portfolio": [], "benchmark": [] }</script>
+
+      <section class="sec sec--white" id="pozycje-i-wyceny">
+        <div class="wrap">
+          <div class="index-head">
+            <div>
+              <div class="kicker">Portfel i analizy edukacyjne</div>
+              <h2 class="h2">Lista pozycji i Case Studies</h2>
+            </div>
+            <div class="mode-tabs" role="tablist" aria-label="Widok danych funduszu">
+              <button class="m-tab active" data-mode="cases" role="tab" aria-selected="true">Case Studies (wyceny)</button>
+              <button class="m-tab" data-mode="positions" role="tab" aria-selected="false">Lista pozycji (12)</button>
+            </div>
+          </div>
+
+          <div id="panel-cases">
+            <div class="filter-bar">
+              <div class="filter-tabs" role="group" aria-label="Filtr Case Studies">
+                <button class="f-tab active" data-f="all">Wszystkie</button>
+                <button class="f-tab" data-f="high">Odchylenie &gt; 20%</button>
+                <button class="f-tab" data-f="tech">Tech i usługi</button>
+                <button class="f-tab" data-f="health">Zdrowie i przemysł</button>
+              </div>
+              <button class="sort-btn" id="sort-dev" type="button">Sortuj wg odchylenia ↓</button>
+            </div>
+            <p class="hint">Dane ze skoroszytu funduszu (stan na 2026-12-04). Kliknij wiersz, aby otworzyć kartę analizy.</p>
+            <div class="val-index" id="val-index">
+              <div class="vrow vrow--head"><div>Spółka</div><div class="hide-sm">Sektor</div><div class="hide-sm">Kurs</div><div>Cena modelowa</div><div>Odchylenie</div><div class="hide-sm">Analityk</div></div>
+              <div class="vrow" tabindex="0" role="button" data-tags="high" data-dev="65.85" data-company="Rainbow Tours S.A." data-ticker="RBW" data-date="2026-11-08" data-sector="Turystyka" data-price="123,50 zł" data-model="204,82 zł" data-devtxt="+65,85%" data-analyst="Igor Łata, Michał Mowczan" data-note="Analiza zatwierdzona przez Komitet Inwestycyjny. Stan zaktualizowany 2026-11-08."><div class="co">Rainbow Tours <small class="tkr">RBW</small></div><div class="sub hide-sm">Turystyka</div><div class="num hide-sm">123,50 zł</div><div class="num">204,82 zł</div><div class="dev dev--pos">+65,85%</div><div class="sub hide-sm">I. Łata, M. Mowczan</div></div>
+              <div class="vrow" tabindex="0" role="button" data-tags="high tech" data-dev="65.19" data-company="Text S.A." data-ticker="TXT" data-date="2026-10-08" data-sector="IT / SaaS" data-price="38,50 zł" data-model="63,60 zł" data-devtxt="+65,19%" data-analyst="Bartosz Kocjan" data-note="Case Study wrocławskiej spółki SaaS. Aktualizacja analizy z 2026-10-08."><div class="co">Text S.A. <small class="tkr">TXT</small></div><div class="sub hide-sm">IT / SaaS</div><div class="num hide-sm">38,50 zł</div><div class="num">63,60 zł</div><div class="dev dev--pos">+65,19%</div><div class="sub hide-sm">Bartosz Kocjan</div></div>
+              <div class="vrow" tabindex="0" role="button" data-tags="high health" data-dev="34.16" data-company="Arlen S.A." data-ticker="ARL" data-date="2026-10-27" data-sector="Przemysł" data-price="22,95 zł" data-model="30,79 zł" data-devtxt="+34,16%" data-analyst="Gracjan Zegardło" data-note="Analiza zatwierdzona przez Komitet Inwestycyjny (2026-10-27)."><div class="co">Arlen S.A. <small class="tkr">ARL</small></div><div class="sub hide-sm">Przemysł</div><div class="num hide-sm">22,95 zł</div><div class="num">30,79 zł</div><div class="dev dev--pos">+34,16%</div><div class="sub hide-sm">Gracjan Zegardło</div></div>
+              <div class="vrow" tabindex="0" role="button" data-tags="high health" data-dev="30.17" data-company="Selvita S.A." data-ticker="SLV" data-date="2026-11-01" data-sector="Biotechnologia" data-price="18,00 zł" data-model="23,43 zł" data-devtxt="+30,17%" data-analyst="Jakub Barycz, Aleksandra Kępska" data-note="Model po aktualizacji z 2026-11-01, zatwierdzony przez Komitet Inwestycyjny."><div class="co">Selvita S.A. <small class="tkr">SLV</small></div><div class="sub hide-sm">Biotechnologia</div><div class="num hide-sm">18,00 zł</div><div class="num">23,43 zł</div><div class="dev dev--pos">+30,17%</div><div class="sub hide-sm">J. Barycz, A. Kępska</div></div>
+              <div class="vrow" tabindex="0" role="button" data-tags="" data-dev="13.14" data-company="Wawel S.A." data-ticker="WWL" data-date="2026-10-25" data-sector="Spożywczy" data-price="708,00 zł" data-model="801,00 zł" data-devtxt="+13,14%" data-analyst="Nikola Wąsowska" data-note="Case Study spółki z sektora dóbr podstawowych (Consumer Staples)."><div class="co">Wawel S.A. <small class="tkr">WWL</small></div><div class="sub hide-sm">Spożywczy</div><div class="num hide-sm">708,00 zł</div><div class="num">801,00 zł</div><div class="dev dev--pos">+13,14%</div><div class="sub hide-sm">Nikola Wąsowska</div></div>
+              <div class="vrow" tabindex="0" role="button" data-tags="tech" data-dev="11.78" data-company="Grupa Pracuj S.A." data-ticker="GPP" data-date="2026-10-14" data-sector="IT / Rekrutacja" data-price="56,10 zł" data-model="62,71 zł" data-devtxt="+11,78%" data-analyst="Mikołaj Łuczak" data-note="Aktualizacja modelu z 2026-10-14, zatwierdzona przez Komitet."><div class="co">Grupa Pracuj <small class="tkr">GPP</small></div><div class="sub hide-sm">IT / Rekrutacja</div><div class="num hide-sm">56,10 zł</div><div class="num">62,71 zł</div><div class="dev dev--pos">+11,78%</div><div class="sub hide-sm">Mikołaj Łuczak</div></div>
+              <div class="vrow" tabindex="0" role="button" data-tags="" data-dev="3.51" data-company="Auto Partner S.A." data-ticker="APR" data-date="2026-10-27" data-sector="Dystrybucja" data-price="29,60 zł" data-model="30,64 zł" data-devtxt="+3,51%" data-analyst="Jakub Gozdek" data-note="Analiza zaktualizowana 2026-10-27, zatwierdzona przez Komitet."><div class="co">Auto Partner <small class="tkr">APR</small></div><div class="sub hide-sm">Dystrybucja</div><div class="num hide-sm">29,60 zł</div><div class="num">30,64 zł</div><div class="dev dev--pos">+3,51%</div><div class="sub hide-sm">Jakub Gozdek</div></div>
+              <div class="vrow" tabindex="0" role="button" data-tags="health" data-dev="2.12" data-company="Śnieżka S.A." data-ticker="SKA" data-date="2026-10-23" data-sector="Materiały" data-price="84,00 zł" data-model="85,78 zł" data-devtxt="+2,12%" data-analyst="Piotr Świdziński" data-note="Analiza zaktualizowana 2026-10-23, zatwierdzona przez Komitet."><div class="co">Śnieżka S.A. <small class="tkr">SKA</small></div><div class="sub hide-sm">Materiały</div><div class="num hide-sm">84,00 zł</div><div class="num">85,78 zł</div><div class="dev dev--pos">+2,12%</div><div class="sub hide-sm">Piotr Świdziński</div></div>
+              <div class="vrow" tabindex="0" role="button" data-tags="health" data-dev="-6.37" data-company="Voxel S.A." data-ticker="VOX" data-date="2026-11-02" data-sector="Ochrona zdrowia" data-price="153,80 zł" data-model="144,00 zł" data-devtxt="-6,37%" data-analyst="Bartosz Drobisz" data-note="Analiza diagnostyki medycznej zaktualizowana 2026-11-02."><div class="co">Voxel S.A. <small class="tkr">VOX</small></div><div class="sub hide-sm">Ochrona zdrowia</div><div class="num hide-sm">153,80 zł</div><div class="num">144,00 zł</div><div class="dev dev--neg">-6,37%</div><div class="sub hide-sm">Bartosz Drobisz</div></div>
+              <div class="vrow" tabindex="0" role="button" data-tags="tech" data-dev="-26.02" data-company="Benefit Systems S.A." data-ticker="BFT" data-date="2026-10-31" data-sector="Usługi" data-price="6 160,00 zł" data-model="4 557,07 zł" data-devtxt="-26,02%" data-analyst="Julia Pawlak" data-note="Model zaktualizowany 2026-10-31, zatwierdzony przez Komitet Inwestycyjny."><div class="co">Benefit Systems <small class="tkr">BFT</small></div><div class="sub hide-sm">Usługi</div><div class="num hide-sm">6 160,00 zł</div><div class="num">4 557,07 zł</div><div class="dev dev--neg">-26,02%</div><div class="sub hide-sm">Julia Pawlak</div></div>
+              <div class="empty-state" id="val-empty" hidden>Brak analiz w tym filtrze.</div>
+            </div>
+          </div>
+
+          <div id="panel-positions" hidden>
+            <p class="hint">Zatwierdzone spółki ze skoroszytu portfela (`3_PORTFEL`). Udziały procentowe i daty transakcji do podpięcia z rachunku maklerskiego.</p>
+            <div class="val-index">
+              <div class="vrow vrow--head vrow--pos"><div>Ticker</div><div>Sektor GICS</div><div>Status modelu</div><div class="hide-sm">Ostatnia aktualizacja</div></div>
+              <div class="vrow vrow--pos"><div class="co">RBW · Rainbow Tours</div><div class="sub">Consumer Discretionary</div><div class="num">Zaktualizowane</div><div class="sub hide-sm">2026-11-08</div></div>
+              <div class="vrow vrow--pos"><div class="co">TXT · Text S.A.</div><div class="sub">Information Technology</div><div class="num">Zaktualizowane</div><div class="sub hide-sm">2026-10-08</div></div>
+              <div class="vrow vrow--pos"><div class="co">ARL · Arlen S.A.</div><div class="sub">Industrials</div><div class="num">Zaktualizowane</div><div class="sub hide-sm">2026-10-27</div></div>
+              <div class="vrow vrow--pos"><div class="co">SLV · Selvita S.A.</div><div class="sub">Health Care</div><div class="num">Zaktualizowane</div><div class="sub hide-sm">2026-11-01</div></div>
+              <div class="vrow vrow--pos"><div class="co">VOX · Voxel S.A.</div><div class="sub">Health Care</div><div class="num">Zaktualizowane</div><div class="sub hide-sm">2026-11-02</div></div>
+              <div class="vrow vrow--pos"><div class="co">GPP · Grupa Pracuj</div><div class="sub">Information Technology</div><div class="num">Zaktualizowane</div><div class="sub hide-sm">2026-10-14</div></div>
+              <div class="vrow vrow--pos"><div class="co">APR · Auto Partner</div><div class="sub">Consumer Discretionary</div><div class="num">Zaktualizowane</div><div class="sub hide-sm">2026-10-27</div></div>
+              <div class="vrow vrow--pos"><div class="co">DAD · Dadelo S.A.</div><div class="sub">Consumer Discretionary</div><div class="num">Zaktualizowane</div><div class="sub hide-sm">2026-10-22</div></div>
+              <div class="vrow vrow--pos"><div class="co">SKA · Śnieżka S.A.</div><div class="sub">Materials</div><div class="num">Zaktualizowane</div><div class="sub hide-sm">2026-10-23</div></div>
+              <div class="vrow vrow--pos"><div class="co">WTN · WITTCHEN S.A.</div><div class="sub">Consumer Discretionary</div><div class="num">Zaktualizowane</div><div class="sub hide-sm">2026-10-07</div></div>
+              <div class="vrow vrow--pos"><div class="co">BFT · Benefit Systems</div><div class="sub">Consumer Discretionary</div><div class="num">Zaktualizowane</div><div class="sub hide-sm">2026-10-31</div></div>
+              <div class="vrow vrow--pos"><div class="co">WWL · Wawel S.A.</div><div class="sub">Consumer Staples</div><div class="num">Niezaktualizowane</div><div class="sub hide-sm">2026-10-25</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sekcja wewnętrzna w Funduszu (widoczna po zalogowaniu) -->
+      <section class="sec sec--paper intranet-only">
+        <div class="wrap split">
+          <div>
+            <div class="kicker">Intranet · Fundusz</div>
+            <h2 class="h2">Standard pracy analityka.</h2>
+            <p class="muted">Widok roboczy dla członków zespołu wycen. Wersja demonstracyjna bez poufnych danych portfela.</p>
+          </div>
+          <div class="rows">
+            <div class="row"><span class="idx">01</span><div><h3>Zasada Pareto (80/20)</h3><p>5 do 15 głównych driverów sterujących 70-90% wrażliwości modelu zamiast rozdrabniania założeń.</p></div></div>
+            <div class="row"><span class="idx">02</span><div><h3>28-punktowa checklista i Słownik</h3><p>Wszystkie publikacje mają charakter edukacyjny: bez terminologii rekomendacyjnej i z adresem źródła przy liczbie.</p></div></div>
+            <div class="row"><span class="idx">03</span><div><h3>Kolejka do przeglądu KI</h3><p>W arkuszu `0_INSTRUKCJA` na 2026-12-04: 3 wyceny oczekują na sprawdzenie przez Komitet Inwestycyjny.</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="wrap split">
+          <div>
+            <div class="kicker">Polityka Inwestycyjna</div>
+            <h2 class="h2">Dyscyplina modelu zamiast intuicji.</h2>
+            <p class="muted">Wyniki oceniamy wobec portfela referencyjnego 60% WIG i 40% TBSP. Każda pozycja przechodzi wycenę DCF, audyt Komitetu Inwestycyjnego i ilościową optymalizację wag.</p>
+          </div>
+          <div class="rows">
+            <div class="row"><span class="idx">01</span><div><h3>Analiza fundamentalna DCF i porównawcza</h3><p>Aktualizacja modelu najpóźniej miesiąc po wynikach kwartalnych spółki. Do portfela trafiają spółki z odchyleniem powyżej 20%.</p></div></div>
+            <div class="row"><span class="idx">02</span><div><h3>Risk Parity i model Blacka-Littermana</h3><p>Punkt wyjścia to portfel o równym wkładzie w ryzyko (wRP). Wnioski z analiz modyfikują oczekiwania przy τ = 0,025, rebalancing co najmniej raz w miesiącu.</p></div></div>
+            <div class="row"><span class="idx">03</span><div><h3>Limity koncentracji i płynności</h3><p>SAA 70% akcji i 30% instrumentów skarbowych. Maksymalnie 2 spółki z jednej industry group, limit sektora GICS 40%, najwyżej 3 spółki z NewConnect (obrót ≥ 50 tys. zł).</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec sec--white">
+        <div class="wrap split">
+          <div>
+            <div class="kicker">Komisja Rewizyjna UEW</div>
+            <h2 class="h2">Opieka naukowa i nadzór.</h2>
+            <div class="people people--list">
+              <div class="person"><span class="avatar">MP</span><div><strong>dr hab. Marek Pauka, prof. UEW</strong><span>Kierownik Katedry Finansów UEW</span></div></div>
+              <div class="person"><span class="avatar">KP</span><div><strong>dr hab. Krzysztof Piontek, prof. UEW</strong><span>Katedra Inwestycji Finansowych i Zarządzania Ryzykiem</span></div></div>
+              <div class="person"><span class="avatar">AM</span><div><strong>dr hab. Aleksander Mercik, prof. UEW</strong><span>Katedra Inwestycji Finansowych i Zarządzania Ryzykiem</span></div></div>
+            </div>
+            <p class="muted small">Komitet Inwestycyjny: Bartosz Kocjan, Kacper Bok, Michał Janicki.</p>
+          </div>
+          <div>
+            <div class="kicker">Partnerzy funduszu</div>
+            <h2 class="h2">Wspierani przez rynek.</h2>
+            <div class="partners">
+              <div>KDPW</div><div>Fundacja GPW</div><div>BNY</div><div>Beta ETF</div><div>Trade Republic</div><div>Innocap</div>
+            </div>
+            <p class="muted small">Obsługa prawna: JK Adwokaci.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="donate" id="wsparcie">
+        <div class="wrap split">
+          <div>
+            <div class="kicker kicker--light">Działalność non-profit</div>
+            <h2 class="h2 h2--light">Wesprzyj pierwszy studencki fundusz w Polsce.</h2>
+            <p class="lead lead--light">Wypracowane zyski zostają w Stowarzyszeniu: finansują rozwój analityków, konferencje naukowe Koła i cele charytatywne.</p>
+          </div>
+          <div class="donate-box">
+            <small>Odbiorca</small>
+            <div class="donate-val">Stowarzyszenie Hossa ProCapital</div>
+            <small>Numer rachunku (PLN)</small>
+            <div class="iban-row">
+              <span class="iban" id="iban">70 2530 0008 2041 1085 8617 0001</span>
+              <button class="btn btn-light btn-sm" id="copy-iban" type="button">Kopiuj</button>
+            </div>
+            <div class="copy-status" id="copy-status" role="status"></div>
+            <small>Tytuł przelewu</small>
+            <div class="donate-val donate-val--soft">Darowizna na cele statutowe stowarzyszenia</div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============ PUBLICZNE: REKRUTACJA ============ -->
+    <section class="view" id="view-rekrutacja" data-view="rekrutacja" hidden>
+      <div class="dept-hero dept-hero--dark">
+        <div class="wrap split">
+          <div>
+            <div class="kicker kicker--light">Rekrutacja do Koła</div>
+            <h1 class="h1 h1--md">Dołącz do Hossy.</h1>
+            <p class="lead lead--light">Szukamy studentów Uniwersytetu Ekonomicznego we Wrocławiu i kierunków pokrewnych, którzy chcą uczyć się rynków kapitałowych w praktyce.</p>
+            <div class="btn-row"><a href="mailto:fundusz@hossaprocapital.pl" class="btn btn-light">Napisz: fundusz@hossaprocapital.pl</a></div>
+          </div>
+          <div class="rows rows--light">
+            <div class="row"><span class="idx">01</span><div><h3>Studenci i absolwenci</h3><p>Kierunki finansowe, ekonomiczne, ilościowe lub pokrewne.</p></div></div>
+            <div class="row"><span class="idx">02</span><div><h3>Zainteresowanie rynkami</h3><p>Gotowość do nauki analizy spółek, DCF i zarządzania projektami.</p></div></div>
+            <div class="row"><span class="idx">03</span><div><h3>Samodzielność</h3><p>Odpowiedzialność za własne zadania w wybranym dziale.</p></div></div>
+          </div>
+        </div>
+      </div>
+      <section class="sec">
+        <div class="wrap">
+          <div class="kicker">Ścieżka w Kole</div>
+          <h2 class="h2">Od Spotkań Środowych do Funduszu.</h2>
+          <div class="tiles">
+            <article class="tile"><span class="idx">Krok 1</span><h3>Spotkania Środowe</h3><p>Przyjdź na otwarte spotkanie i poznaj Koło.</p></article>
+            <article class="tile"><span class="idx">Krok 2</span><h3>Rekrutacja</h3><p>Zgłoś się w trakcie naboru i wybierz dział.</p></article>
+            <article class="tile"><span class="idx">Krok 3</span><h3>Praca w dziale</h3><p>Projekty, wydarzenia, analizy i rozwój w zespole.</p></article>
+            <article class="tile"><span class="idx">Krok 4</span><h3>Fundusz</h3><p>Analizy DCF i współzarządzanie realnym portfelem.</p></article>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============ INTRANET (PO ZALOGOWANIU): DZIAŁY ============ -->
+    <section class="view intranet-only" id="view-nauka" data-view="nauka" hidden>
+      <div class="dept-hero"><div class="wrap"><div class="kicker">Intranet · Dział Nauki</div><h1 class="h1 h1--md">Wiedza z rynku, nie z podręcznika.</h1><p class="lead">Materiały wewnętrzne działu: harmonogram Spotkań Środowych, redakcja newslettera i wsparcie publikacji naukowych.</p><div class="lead-person"><span class="avatar">JG</span><div><strong>Jan Guenther</strong><span>Członek Zarządu ds. Nauki</span></div></div></div></div>
+      <section class="sec"><div class="wrap rows rows--wide">
+        <div class="row"><span class="idx">01</span><div><h3>Spotkania Środowe</h3><p>Cykliczne, otwarte wykłady i warsztaty z praktykami rynku.</p></div></div>
+        <div class="row"><span class="idx">02</span><div><h3>Newsletter rynkowo-gospodarczy</h3><p>Przegląd wydarzeń z rynków przygotowywany przez członków Koła.</p></div></div>
+        <div class="row"><span class="idx">03</span><div><h3>Raporty Hossy i artykuły naukowe</h3><p>Opracowania rynkowe oraz wsparcie merytoryczne przy publikacjach.</p></div></div>
+      </div></section>
+    </section>
+
+    <section class="view intranet-only" id="view-projekty" data-view="projekty" hidden>
+      <div class="dept-hero"><div class="wrap"><div class="kicker">Intranet · Dział Projektów</div><h1 class="h1 h1--md">Projekty poza salą wykładową.</h1><p class="lead">Koordynacja wydarzeń, podcastu, konkursu inwestycyjnego i wyjazdów na konferencje branżowe.</p><div class="lead-person"><span class="avatar">SS</span><div><strong>Szymon Staśkowiak</strong><span>Prezes · Członek Zarządu ds. Projektów</span></div></div></div></div>
+      <section class="sec"><div class="wrap tiles">
+        <article class="tile"><span class="idx">Podcast</span><h3>Hossa ProCapital Podcast</h3><p>Rozmowy o biznesie i inwestycjach na Spotify oraz YouTube.</p></article>
+        <article class="tile"><span class="idx">Konkurs</span><h3>Najlepszy Inwestor Hossy</h3><p>Całoroczna rywalizacja członków na kontach demo.</p></article>
+        <article class="tile"><span class="idx">Warsztaty</span><h3>Hossa Biznes</h3><p>Cykl warsztatów o tworzeniu własnego e-commerce i start-upu.</p></article>
+        <article class="tile"><span class="idx">Wyjazdy</span><h3>Konferencje branżowe</h3><p>WallStreet w Karpaczu, Invest Cuffs, Dni Edukacji Finansowej na GPW.</p></article>
+      </div></section>
+    </section>
+
+    <section class="view intranet-only" id="view-pr" data-view="pr" hidden>
+      <div class="dept-hero"><div class="wrap"><div class="kicker">Intranet · Dział PR</div><h1 class="h1 h1--md">Most między Kołem a rynkiem.</h1><p class="lead">Relacje z partnerami biznesowymi, instytucjami finansowymi, mediami oraz obsługa ofert staży i pracy.</p><div class="lead-person"><span class="avatar">KK</span><div><strong>Kamil Kościcki</strong><span>Członek Zarządu ds. PR</span></div></div></div></div>
+      <section class="sec"><div class="wrap rows rows--wide">
+        <div class="row"><span class="idx">01</span><div><h3>Partnerzy i instytucje</h3><p>Współpraca z KDPW, Fundacją GPW, Beta ETF i partnerami rynkowymi.</p></div></div>
+        <div class="row"><span class="idx">02</span><div><h3>Sponsoring i oferty staży</h3><p>Pozyskiwanie wsparcia wydarzeń oraz ofert praktyk dla członków.</p></div></div>
+        <div class="row"><span class="idx">03</span><div><h3>Media</h3><p>Kontakt z mediami i komunikacja zewnętrzna Koła.</p></div></div>
+      </div></section>
+    </section>
+
+    <section class="view intranet-only" id="view-marketing" data-view="marketing" hidden>
+      <div class="dept-hero"><div class="wrap"><div class="kicker">Intranet · Dział Marketingu</div><h1 class="h1 h1--md">Wizerunek Koła w jednym stylu.</h1><p class="lead">Prowadzenie kanałów społecznościowych, tworzenie grafik oraz promocja projektów i rekrutacji.</p><div class="lead-person"><span class="avatar">PO</span><div><strong>Piotr Olszewski</strong><span>Członek Zarządu ds. Marketingu</span></div></div></div></div>
+      <section class="sec"><div class="wrap rows rows--wide">
+        <div class="row"><span class="idx">01</span><div><h3>Media społecznościowe</h3><p>Komunikacja wydarzeń, naborów i nowych analiz.</p></div></div>
+        <div class="row"><span class="idx">02</span><div><h3>Materiały wizualne</h3><p>Grafiki i oprawa wydarzeń zgodna z identyfikacją Hossy.</p></div></div>
+      </div></section>
+    </section>
+
+    <section class="view intranet-only" id="view-finanse" data-view="finanse" hidden>
+      <div class="dept-hero"><div class="wrap"><div class="kicker">Intranet · Finanse i Administracja</div><h1 class="h1 h1--md">Porządek w budżecie i dokumentach.</h1><p class="lead">Planowanie i rozliczanie budżetu Stowarzyszenia, umowy oraz obsługa darowizn statutowych.</p><div class="lead-person"><span class="avatar">NW</span><div><strong>Nikola Wąsowska</strong><span>Członkini Zarządu ds. Finansów i Administracji</span></div></div></div></div>
+      <section class="sec"><div class="wrap rows rows--wide">
+        <div class="row"><span class="idx">01</span><div><h3>Budżet Stowarzyszenia</h3><p>Rozliczanie wydatków działów i projektów.</p></div></div>
+        <div class="row"><span class="idx">02</span><div><h3>Dokumentacja i darowizny</h3><p>Sprawy statutowe oraz księgowanie wpłat na Fundusz Hossy.</p></div></div>
+      </div></section>
+    </section>
+
+    <section class="view intranet-only" id="view-hr" data-view="hr" hidden>
+      <div class="dept-hero"><div class="wrap"><div class="kicker">Intranet · Dział HR</div><h1 class="h1 h1--md">Zespół i wdrożenie nowych członków.</h1><p class="lead">Koordynacja rekrutacji, onboarding w działach, integracja i monitorowanie aktywności członków.</p><div class="lead-person"><span class="avatar">AF</span><div><strong>Andreas Frączek</strong><span>Członek Zarządu ds. HR</span></div></div></div></div>
+      <section class="sec"><div class="wrap rows rows--wide">
+        <div class="row"><span class="idx">01</span><div><h3>Rekrutacja i onboarding</h3><p>Rozmowy kwalifikacyjne i przypisanie nowych osób do działów.</p></div></div>
+        <div class="row"><span class="idx">02</span><div><h3>Integracja</h3><p>Spotkania wewnętrzne i budowanie współpracy między działami.</p></div></div>
+      </div></section>
+    </section>
+  </main>
+
+  <!-- Karta spółki (Case Study) -->
+  <dialog class="co-dialog" id="co-dialog" aria-labelledby="co-name">
+    <form method="dialog"><button class="co-close" aria-label="Zamknij kartę analizy">×</button></form>
+    <small id="co-meta"></small>
+    <h3 id="co-name"></h3>
+    <div class="co-grid">
+      <div><small>Kurs</small><strong id="co-price"></strong></div>
+      <div><small>Cena modelowa</small><strong id="co-model"></strong></div>
+      <div><small>Odchylenie</small><strong id="co-dev"></strong></div>
+    </div>
+    <p id="co-note"></p>
+    <p class="muted small">Analityk: <span id="co-analyst"></span></p>
+    <p class="muted small">Materiał ma charakter wyłącznie edukacyjny (Case Study).</p>
+  </dialog>
+
+  <!-- Okno logowania (makieta UX pod GitHub Pages) -->
+  <dialog class="co-dialog" id="login-dialog" aria-labelledby="login-title">
+    <form method="dialog"><button class="co-close" aria-label="Zamknij logowanie">×</button></form>
+    <small>Strefa członka · Makieta UX</small>
+    <h3 id="login-title">Logowanie do intranetu</h3>
+    <p class="muted">Wersja demonstracyjna dla GitHub Pages. Odblokowuje zakładki działów w menu.</p>
+    <form class="login-form" id="login-form">
+      <label>Login<input type="text" id="login-user" autocomplete="username" required /></label>
+      <label>Hasło<input type="password" id="login-pass" autocomplete="current-password" required /></label>
+      <div class="login-err" id="login-err" role="alert"></div>
+      <button type="submit" class="btn btn-dark">Zaloguj</button>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-row">
+        <div><strong>KNRK Hossa ProCapital</strong> · Uniwersytet Ekonomiczny we Wrocławiu · <a href="mailto:fundusz@hossaprocapital.pl">fundusz@hossaprocapital.pl</a></div>
+        <div><a href="index.html">Galeria makiet</a> · <a href="01_editorial_prestige.html">01</a> · <a href="03_corporate_grid.html">03</a></div>
+      </div>
+      <p>Zastrzeżenie: Fundusz Hossa ProCapital nie jest funduszem inwestycyjnym w rozumieniu ustawy z dnia 27 maja 2004 r. o funduszach inwestycyjnych i zarządzaniu alternatywnymi funduszami inwestycyjnymi. Publikowane materiały i analizy mają charakter wyłącznie edukacyjny i nie stanowią rekomendacji inwestycyjnych.</p>
+    </div>
+  </footer>
+
+  <script src="05_auth.js"></script>
+  <script src="05_nav.js"></script>
+  <script src="05_fundusz.js"></script>
+</body>
+</html>
