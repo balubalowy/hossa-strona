@@ -2,15 +2,50 @@
 // Komunikator to makieta UX: wiadomości zapisują się tylko w localStorage tej przeglądarki (klucz hossa_chat_v1).
 (function () {
   /* ================= Loader ================= */
-  (function finishIntro() {
+  (function runIntro() {
     const root = document.documentElement;
     if (!root.classList.contains('intro')) return;
-    try { sessionStorage.setItem('hossa_intro', '1'); } catch (e) { /* tryb prywatny */ }
-    setTimeout(function () {
-      root.classList.add('intro-done');
-      const el = document.querySelector('.loader');
-      if (el) el.setAttribute('aria-hidden', 'true');
-    }, 2250);
+    const loader = document.querySelector('.loader');
+    if (!loader) { root.classList.add('intro-done'); return; }
+    const bar = loader.querySelector('.ld-progress');
+    const pct = loader.querySelector('.ld-pct');
+    const isStatic = root.classList.contains('intro-static');
+    const MIN = isStatic ? 400 : 1550; // czas animacji logo
+    const MAX = 6000; // na wolnym łączu nie trzymamy ekranu dłużej
+    const t0 = performance.now();
+    let loaded = document.readyState === 'complete';
+    let shown = 0;
+    let leaving = false;
+    window.addEventListener('load', function () { loaded = true; }, { once: true });
+
+    function leave() {
+      if (leaving) return;
+      leaving = true;
+      root.classList.add('intro-leave');
+      setTimeout(function () {
+        root.classList.add('intro-done');
+        root.classList.remove('intro', 'intro-leave', 'intro-static');
+        loader.setAttribute('aria-hidden', 'true');
+      }, isStatic ? 300 : 500);
+    }
+
+    function tick(now) {
+      const t = now - t0;
+      // Do pełnego załadowania pasek dochodzi najwyżej do 90%, potem domyka się razem z animacją.
+      const target = Math.min(t / MIN, loaded ? 1 : 0.9);
+      shown += (target - shown) * 0.18;
+      if (target === 1 && 1 - shown < 0.004) shown = 1;
+      bar.style.setProperty('--p', shown.toFixed(4));
+      pct.textContent = Math.round(shown * 100) + '%';
+      if ((shown === 1) || t > MAX) { bar.style.setProperty('--p', 1); pct.textContent = '100%'; return void setTimeout(leave, 120); }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+
+    // Powrót przyciskiem „wstecz” z pamięci przeglądarki: bez ponownego intro.
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted) { root.classList.add('intro-done'); root.classList.remove('intro', 'intro-leave'); }
+    });
   })();
 
   const esc = function (s) {
