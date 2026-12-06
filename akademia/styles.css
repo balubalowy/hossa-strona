@@ -1,6 +1,6 @@
 /* FinModel Academy · Fundusz Hossa ProCapital
    Styl w duchu strony Funduszu: jasne tło, ciemny tekst, oszczędne akcenty.
-   Paleta: oficjalne 10 barw Funduszu (Starter wyceny, Moduł B.2). Kroje i paleta: wg 05_base.css strony Hossy (Libre Franklin, Source Serif 4). */
+   Paleta: oficjalne 10 barw Funduszu (Starter wyceny, Moduł B.2). Kroje i paleta: wg 05_base.css strony Hossy (Inter, Montserrat wg Brandbooka 2026/27). */
 
 /* ---------- tokeny ---------- */
 :root {
@@ -16,8 +16,8 @@
   --sheet-h: #304536; --on-sheet-h: #ffffff; --target: #f6f3ea;
   --heat-0: #eceeeb; --heat-1: #c5d4ca; --heat-2: #84a08c; --heat-3: #304536;
   --shadow: none;
-  --font: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
-  --serif: 'Source Serif 4', Georgia, serif;
+  --font: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --serif: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
   --mono: ui-monospace, 'SF Mono', Menlo, monospace;
   --sidebar-w: 264px; --radius: 0; --gap: 20px;
   color-scheme: light;
@@ -55,7 +55,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); }
 ::selection { background: var(--forest); color: #fff; }
 a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
 a:hover { color: var(--accent); text-decoration-color: var(--accent); }
-h1, h2, h3 { font-family: var(--font); color: var(--ink); line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; }
+h1, h2, h3 { font-family: var(--serif); color: var(--ink); line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; }
 h1 { font-size: 2.1rem; font-weight: 700; }
 h2 { font-size: 1.3rem; font-weight: 700; margin: 2.2rem 0 .8rem; }
 h3 { font-size: 1.05rem; font-weight: 700; margin: 1.6rem 0 .5rem; }

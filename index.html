@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KNRK Hossa ProCapital - Koło i Fundusz</title>
+  <title>Hossa ProCapital · Koło Naukowe Rynków Kapitałowych UEW</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="05_base.css" />
   <link rel="stylesheet" href="05_sections.css" />
   <link rel="stylesheet" href="05_fundusz.css" />
   <link rel="stylesheet" href="05_intranet.css" />
   <link rel="stylesheet" href="05_extras.css" />
+  <link rel="stylesheet" href="05_brand.css" />
   <script>
     // Krótkie intro z logo 3D: raz na sesję, pomijane przy ograniczonym ruchu.
     try {
@@ -72,17 +73,17 @@
   <header class="site-nav">
     <div class="wrap nav-inner">
       <a href="#start" class="brand">
-        <svg class="brand-logo" aria-hidden="true"><use href="#hossa-logo" /></svg>
-        <span class="brand-name"><strong>Hossa ProCapital</strong><span>KNRK · UEW · od 1997</span></span>
+        <img class="brand-mark" src="assets/brand/logo-kolo.svg" alt="" width="76" height="76" />
+        <span class="brand-name"><strong>Hossa ProCapital</strong><span>Koło Naukowe Rynków Kapitałowych</span></span>
       </a>
       <button class="nav-burger" id="nav-burger" aria-label="Otwórz menu" aria-expanded="false" aria-controls="nav-tabs">
         <span></span><span></span><span></span>
       </button>
       <nav class="nav-tabs" id="nav-tabs" aria-label="Nawigacja główna">
         <a href="#start" data-tab="start">Koło</a>
-        <a href="#fundusz" data-tab="fundusz">Fundusz</a>
         <a href="#rekrutacja" data-tab="rekrutacja">Rekrutacja</a>
         <a href="#akademia" data-tab="akademia">Akademia</a>
+        <a href="#fundusz" data-tab="fundusz">Fundusz</a>
         <a href="#pulpit" data-tab="pulpit" class="intranet-only">Pulpit</a>
         <a href="#komunikator" data-tab="komunikator" class="intranet-only">Komunikator</a>
         <a href="#nauka" data-tab="nauka" class="intranet-only">Nauka</a>
@@ -101,45 +102,123 @@
   <main>
     <!-- ============ PUBLICZNE: KOŁO ============ -->
     <section class="view" id="view-start" data-view="start">
-      <div class="hero-dark">
-        <div class="wrap hero-grid">
-          <div>
-            <div class="kicker kicker--light">Koło Naukowe Rynków Kapitałowych · UEW</div>
-            <h1 class="h1">Studencki fundusz i koło <em>rynków kapitałowych.</em></h1>
-            <p class="lead lead--light">Działamy przy Uniwersytecie Ekonomicznym we Wrocławiu od 1997 roku. Łączymy wykłady z praktykami rynku, analizy spółek z GPW i zarządzanie portfelem pierwszego studenckiego funduszu w Polsce.</p>
+      <div class="kh-hero">
+        <img class="kh-hero-img" src="assets/img/hero-gpw.jpg" alt="Członkowie Koła Hossa ProCapital na Giełdzie Papierów Wartościowych w Warszawie" fetchpriority="high" />
+        <div class="wrap kh-hero-inner">
+          <div class="kh-hero-copy">
+            <div class="label label--light">Koło Naukowe Rynków Kapitałowych · UEW</div>
+            <h1 class="kh-display">Uczymy się rynków kapitałowych w praktyce. Od 1997 roku.</h1>
+            <p class="kh-lead">Jesteśmy studentami Uniwersytetu Ekonomicznego we Wrocławiu. Organizujemy Spotkania Środowe z praktykami rynku, wyjazdy na GPW, projekty z partnerami, podcast i szkolenia z modelowania finansowego.</p>
             <div class="btn-row">
-              <a href="#fundusz" class="btn btn-light">Fundusz Hossy</a>
-              <a href="#rekrutacja" class="btn btn-outline-light">Dołącz do Koła</a>
+              <a href="#rekrutacja" class="btn btn-ox">Dołącz do Koła</a>
+              <a href="#co-robimy" class="btn btn-outline-light">Co robimy</a>
             </div>
           </div>
-          <div class="hero-stats">
-            <div class="hero-stat"><strong>1997</strong><span>Rok założenia Koła na UEW</span></div>
-            <div class="hero-stat"><strong>137</strong><span>Członków Koła</span></div>
-            <div class="hero-stat"><strong>500+</strong><span>Alumnów w bankowości, funduszach i M&amp;A</span></div>
-            <div class="hero-stat"><strong>6 + 1</strong><span>Działów Koła i Fundusz</span></div>
-          </div>
+          <dl class="kh-stats">
+            <div><dt>1997</dt><dd>rok założenia</dd></div>
+            <div><dt>137</dt><dd>członków Koła</dd></div>
+            <div><dt>500+</dt><dd>absolwentów w branży</dd></div>
+            <div><dt>6</dt><dd>działów</dd></div>
+          </dl>
         </div>
       </div>
 
-      <section class="sec">
+      <section class="sec sec--white" id="co-robimy">
         <div class="wrap">
-          <div class="kicker">Działalność publiczna</div>
-          <h2 class="h2">Czym zajmuje się Koło</h2>
-          <div class="tiles">
-            <article class="tile"><span class="idx">Fundusz</span><h3>Student Managed Investment Fund</h3><p>Zarządzanie portfelem na GPW oraz publikacja analiz fundamentalnych w formie Case Studies.</p></article>
-            <article class="tile"><span class="idx">Spotkania</span><h3>Spotkania Środowe</h3><p>Cotygodniowe wykłady i warsztaty z ekspertami rynku otwarte dla studentów.</p></article>
-            <article class="tile"><span class="idx">Media</span><h3>Hossa ProCapital Podcast</h3><p>Rozmowy o biznesie, rynkach finansowych i analizie spółek na Spotify oraz YouTube.</p></article>
-            <article class="tile"><span class="idx">Strefa członka</span><h3>Intranet działów</h3><p>Dostęp do paneli roboczych Nauki, Projektów, PR, Marketingu, Finansów i HR po zalogowaniu.</p></article>
+          <div class="sec-head">
+            <div>
+              <div class="label">Działalność Koła</div>
+              <h2 class="h2">Co robimy</h2>
+            </div>
+            <p class="muted">Większość tego, co robimy, jest otwarta dla wszystkich studentów UEW, nie tylko dla członków Koła.</p>
+          </div>
+          <div class="kh-cards">
+            <article class="kh-card kh-card--wide">
+              <img src="assets/img/wyklad-tkzh.jpg" alt="Wykład podczas Spotkania Środowego" loading="lazy" />
+              <div><span class="label">Co tydzień</span><h3>Spotkania Środowe</h3><p>Wykłady i warsztaty z analitykami, zarządzającymi i praktykami rynku. Wstęp wolny dla studentów.</p></div>
+            </article>
+            <article class="kh-card">
+              <img src="assets/img/hero-gpw.jpg" alt="Wizyta Koła na GPW" loading="lazy" />
+              <div><span class="label">Wyjazdy</span><h3>GPW, KDPW, instytucje</h3><p>Wizyty studyjne w Warszawie i wyjazdy integracyjne.</p></div>
+            </article>
+            <article class="kh-card">
+              <img src="assets/img/awp-sala.jpg" alt="Konferencja AWP" loading="lazy" />
+              <div><span class="label">Projekty</span><h3>Konferencje i eventy</h3><p>Organizujemy wydarzenia z partnerami z sektora finansowego.</p></div>
+            </article>
+            <article class="kh-card">
+              <img src="assets/img/podcast.png" alt="Logo Hossa ProCapital Podcast" class="kh-card-logo" loading="lazy" />
+              <div><span class="label">Media</span><h3>Hossa ProCapital Podcast</h3><p>Rozmowy o biznesie i rynkach na Spotify i YouTube.</p></div>
+            </article>
+            <article class="kh-card">
+              <img src="assets/img/wyklad-sala.jpg" alt="Szkolenie w sali wykładowej" loading="lazy" />
+              <div><span class="label">Edukacja</span><h3>FinModel Academy</h3><p>Kurs modelowania finansowego i wyceny spółek krok po kroku.</p><a class="more" href="#akademia">Przejdź do Akademii →</a></div>
+            </article>
           </div>
         </div>
       </section>
 
       <section class="sec sec--paper">
+        <div class="wrap kh-event">
+          <img src="assets/img/srodowe-bny.jpg" alt="Plakat Spotkania Środowego: Teoria perspektywy, partner BNY" loading="lazy" />
+          <div>
+            <div class="label">Ostatnie Spotkanie Środowe · 2 grudnia 2026</div>
+            <h2 class="h2">Teoria perspektywy w decyzjach inwestorów</h2>
+            <p class="muted">Gościem był Szczepan Gagat z BNY. Rozmawialiśmy o tym, jak awersja do strat i punkt odniesienia wpływają na decyzje na rynku i dlaczego modele racjonalnego inwestora nie zawsze wystarczają.</p>
+            <div class="kh-event-person">
+              <img src="assets/img/srodowe-bny-prelegent.jpg" alt="Szczepan Gagat" loading="lazy" />
+              <div><strong>Szczepan Gagat</strong><span>BNY · partner spotkania</span></div>
+            </div>
+            <p class="small muted">Spotkania odbywają się w środy na UEW. Terminy kolejnych publikujemy na profilach Koła.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec sec--white">
+        <div class="wrap">
+          <div class="sec-head">
+            <div>
+              <div class="label">Struktura</div>
+              <h2 class="h2">Działy Koła</h2>
+            </div>
+            <p class="muted">Każdym działem kieruje członek Zarządu kadencji 2026/2027. Nowe osoby trafiają do wybranego działu po rekrutacji.</p>
+          </div>
+          <div class="kh-depts">
+            <div class="kh-dept"><span class="kh-dept-n">01</span><h3>Projekty</h3><p>Konferencje, wyjazdy i współpraca z partnerami.</p><span class="kh-dept-lead">Szymon Staśkowiak · Prezes</span></div>
+            <div class="kh-dept"><span class="kh-dept-n">02</span><h3>Nauka</h3><p>Spotkania Środowe, szkolenia, Akademia.</p><span class="kh-dept-lead">Jan Guenther</span></div>
+            <div class="kh-dept"><span class="kh-dept-n">03</span><h3>Marketing</h3><p>Identyfikacja wizualna, social media, grafiki.</p><span class="kh-dept-lead">Piotr Olszewski</span></div>
+            <div class="kh-dept"><span class="kh-dept-n">04</span><h3>PR</h3><p>Relacje z mediami, partnerami i uczelnią.</p><span class="kh-dept-lead">Kamil Kościcki</span></div>
+            <div class="kh-dept"><span class="kh-dept-n">05</span><h3>Finanse i Administracja</h3><p>Budżet, rozliczenia, dokumenty Stowarzyszenia.</p><span class="kh-dept-lead">Nikola Wąsowska</span></div>
+            <div class="kh-dept"><span class="kh-dept-n">06</span><h3>HR</h3><p>Rekrutacja, wdrożenie i integracja członków.</p><span class="kh-dept-lead">Andreas Frączek</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec sec--paper">
+        <div class="wrap">
+          <div class="sec-head">
+            <div>
+              <div class="label">Z życia Koła</div>
+              <h2 class="h2">Nie tylko wykłady</h2>
+            </div>
+          </div>
+          <div class="kh-gallery">
+            <figure class="g-a"><img src="assets/img/gala.jpg" alt="Gala Koła" loading="lazy" /><figcaption>Gala</figcaption></figure>
+            <figure class="g-b"><img src="assets/img/wyjazd-gory.jpg" alt="Wyjazd integracyjny w góry" loading="lazy" /><figcaption>Wyjazd integracyjny</figcaption></figure>
+            <figure class="g-c"><img src="assets/img/invest-cuffs.jpg" alt="Członkowie Koła na wydarzeniu" loading="lazy" /><figcaption>Invest Cuffs</figcaption></figure>
+            <figure class="g-d"><img src="assets/img/stoisko.jpg" alt="Stoisko rekrutacyjne Koła" loading="lazy" /><figcaption>Rekrutacja na UEW</figcaption></figure>
+            <figure class="g-e"><img src="assets/img/wyjazd-schody.jpg" alt="Członkowie Koła podczas wyjazdu" loading="lazy" /><figcaption>Wyjazd studyjny</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec sec--white">
         <div class="wrap split">
           <div>
-            <div class="kicker">Kadencja 2026/2027</div>
+            <div class="label">Kadencja 2026/2027</div>
             <h2 class="h2">Zarząd Stowarzyszenia</h2>
-            <p class="muted">Każdy członek Zarządu kieruje jednym działem. Fundusz podlega nadzorowi Komitetu Inwestycyjnego i Komisji Rewizyjnej UEW.</p>
+            <p class="muted">Stowarzyszenie Hossa ProCapital jest zarejestrowane w KRS od 11 kwietnia 2025 r.</p>
+            <p class="muted small">Rada Naukowa: prof. dr hab. Krzysztof Jajuga, prof. dr hab. Czesław Zając, prof. dr hab. Marek Kośny, dr hab. Tomasz Słoński.</p>
+            <p class="muted small">Zarząd 2025/2026: Olaf Obidowski (Prezes), Nikola Wąsowska, Bartosz Kocjan, Kamil Kościcki, Szymon Staśkowiak.</p>
           </div>
           <div class="people">
             <div class="person"><span class="avatar">SS</span><div><strong>Szymon Staśkowiak</strong><span>Prezes · Projekty</span></div></div>
@@ -152,27 +231,34 @@
         </div>
       </section>
 
-      <section class="sec">
-        <div class="wrap split">
+      <section class="kh-partners">
+        <div class="wrap">
+          <div class="label">Partnerzy i instytucje, z którymi współpracujemy</div>
+          <div class="kh-logos">
+            <img src="assets/partners/bny.png" alt="BNY" loading="lazy" />
+            <img src="assets/partners/gpw.png" alt="Giełda Papierów Wartościowych w Warszawie" loading="lazy" />
+            <img src="assets/partners/kdpw.png" alt="KDPW" loading="lazy" />
+            <img src="assets/partners/beta-etf.png" alt="Beta ETF" loading="lazy" />
+            <img src="assets/partners/trade-republic.png" alt="Trade Republic" loading="lazy" />
+          </div>
+        </div>
+      </section>
+
+      <section class="kh-fund">
+        <div class="wrap kh-fund-inner">
+          <img src="assets/brand/logo-fundusz-white.svg" alt="Logo Funduszu Hossa ProCapital" class="kh-fund-logo" />
           <div>
-            <div class="kicker">Historia i opieka naukowa</div>
-            <h2 class="h2">Poprzedni zarząd (2025/2026)</h2>
-            <p class="muted">Stowarzyszenie Hossa ProCapital zostało zarejestrowane w KRS 11 kwietnia 2025 r. Zdjęcia członków zarządów ze strony `hossaprocapital.pl` do pobrania lokalnie do katalogu `assets/zarzad/`.</p>
-            <p class="muted small">Rada Naukowa: prof. dr hab. Krzysztof Jajuga, prof. dr hab. Czesław Zając, prof. dr hab. Marek Kośny, dr hab. Tomasz Słoński.</p>
+            <div class="label label--light">Jeden z projektów Koła</div>
+            <h2 class="kh-fund-title">Fundusz Hossa ProCapital</h2>
+            <p>Studencki portfel na GPW prowadzony przez analityków Koła. Publikujemy Case Studies z modelami DCF i wyceną porównawczą.</p>
           </div>
-          <div class="people">
-            <div class="person"><span class="avatar">OO</span><div><strong>Olaf Obidowski</strong><span>Prezes Zarządu (2025/2026)</span></div></div>
-            <div class="person"><span class="avatar">NW</span><div><strong>Nikola Wąsowska</strong><span>Finanse i Administracja</span></div></div>
-            <div class="person"><span class="avatar">BK</span><div><strong>Bartosz Kocjan</strong><span>PR</span></div></div>
-            <div class="person"><span class="avatar">KK</span><div><strong>Kamil Kościcki</strong><span>Marketing</span></div></div>
-            <div class="person"><span class="avatar">SS</span><div><strong>Szymon Staśkowiak</strong><span>Projekty</span></div></div>
-          </div>
+          <a href="#fundusz" class="btn btn-outline-light">Fundusz i Case Studies →</a>
         </div>
       </section>
 
       <section class="sec sec--white">
         <div class="wrap">
-          <div class="kicker">W mediach</div>
+          <div class="label">W mediach</div>
           <h2 class="h2">Pisali o nas</h2>
           <div class="doc-list">
             <a class="doc-item" href="https://www.bankier.pl/wiadomosc/Zacy-ida-na-gielde-Zakladaja-pierwszy-w-Polsce-studencki-fundusz-inwestycyjny-Hossa-ProCapital-9032879.html"><strong>Żacy idą na giełdę. Zakładają pierwszy w Polsce studencki fundusz</strong><span>Bankier.pl</span></a>
@@ -180,7 +266,18 @@
             <a class="doc-item" href="https://www.bankier.pl/wiadomosc/Pierwszy-w-Polsce-Studencki-Fundusz-Inwestycyjny-UE-we-Wroclawiu-ma-sie-czym-pochwalic-8958199.html"><strong>Pierwszy w Polsce studencki fundusz z UE we Wrocławiu ma się czym pochwalić</strong><span>Bankier.pl</span></a>
             <a class="doc-item" href="https://invest-in-wroclaw.pl/wroclaw-students-established-poland-first-student-investment-fund"><strong>Wroclaw students have established Poland’s first student investment fund</strong><span>Invest in Wrocław</span></a>
           </div>
-          <p class="muted small">Tytuły publikacji pochodzą od redakcji. Fundusz Hossa ProCapital nie jest funduszem inwestycyjnym w rozumieniu ustawy z 27.05.2004 r.</p>
+          <p class="muted small">Tytuły publikacji pochodzą od redakcji. Fundusz Hossa ProCapital nie jest funduszem inwestycyjnym w rozumieniu ustawy o funduszach inwestycyjnych.</p>
+        </div>
+      </section>
+
+      <section class="kh-cta">
+        <div class="wrap kh-cta-inner">
+          <div>
+            <div class="label label--light">Rekrutacja</div>
+            <h2 class="kh-cta-title">Studiujesz na UEW? Dołącz do Koła.</h2>
+            <p>Nie musisz znać się na giełdzie. Wystarczy, że chcesz się tego nauczyć.</p>
+          </div>
+          <a href="#rekrutacja" class="btn btn-light">Jak dołączyć →</a>
         </div>
       </section>
     </section>
@@ -779,9 +876,9 @@
     <div class="wrap">
       <div class="footer-row">
         <div><strong>KNRK Hossa ProCapital</strong> · Uniwersytet Ekonomiczny we Wrocławiu · <a href="mailto:fundusz@hossaprocapital.pl">fundusz@hossaprocapital.pl</a></div>
-        <div><a href="#start">Koło</a> · <a href="#fundusz">Fundusz</a> · <a href="#rekrutacja">Rekrutacja</a> · <a href="#akademia">Akademia</a> · <a href="polityka-prywatnosci/index.html">Prywatność</a> · <a href="polityka-cookies/index.html">Cookies</a></div>
+        <div><a href="#start">Koło</a> · <a href="#rekrutacja">Rekrutacja</a> · <a href="#akademia">Akademia</a> · <a href="#fundusz">Fundusz</a> · <a href="polityka-prywatnosci/index.html">Prywatność</a> · <a href="polityka-cookies/index.html">Cookies</a></div>
       </div>
-      <p>Zastrzeżenie: Fundusz Hossa ProCapital nie jest funduszem inwestycyjnym w rozumieniu ustawy z dnia 27 maja 2004 r. o funduszach inwestycyjnych i zarządzaniu alternatywnymi funduszami inwestycyjnymi. Publikowane materiały i analizy mają charakter wyłącznie edukacyjny i nie stanowią rekomendacji inwestycyjnych.</p>
+      <p>Materiał edukacyjny. Nie stanowi rekomendacji ani porady inwestycyjnej. Fundusz Hossa ProCapital nie jest funduszem inwestycyjnym w rozumieniu ustawy o funduszach inwestycyjnych.</p>
     </div>
   </footer>
 
