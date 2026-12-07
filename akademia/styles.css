@@ -1,5 +1,5 @@
 /* FinModel Academy · Fundusz Hossa ProCapital
-   Styl w duchu strony Funduszu: jasne tło, ciemny tekst, oszczędne akcenty.
+   Domyślnie ciemny motyw zakładki Funduszu (zieleń, ochra, bordo); jasny dostępny z przycisku Motyw.
    Paleta: oficjalne 10 barw Funduszu (Starter wyceny, Moduł B.2). Kroje i paleta: wg 05_base.css strony Hossy (Inter, Montserrat wg Brandbooka 2026/27). */
 
 /* ---------- tokeny ---------- */
@@ -23,28 +23,32 @@
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]):not(.light) {
-  --bg: #111c15; --bg-soft: #16231a; --bg-band: #1a2a20; --surface: #142019;
-  --ink: #e9ece9; --ink-2: #c3cac5; --muted: #98a19b; --faint: #6f7a73;
-  --line: #26322b; --line-2: #3a4740;
-  --forest: #8fae98; --sage: #8fa394; --sage-2: #738175;
-  --accent: #84e4ae; --accent-hover: #a6eec5; --on-accent: #111c15;
-  --ok: #8fae98; --ok-bg: #1c2b22; --bad: #e07a82; --bad-bg: #2d1b1d; --warn-bg: #24241d;
-  --input: #7fb0e8; --sel: #8fae98; --prec: #8fa394;
-  --sheet-h: #22322a; --on-sheet-h: #e9ece9; --target: #23251e;
-  --heat-0: #1f2a24; --heat-1: #2f4639; --heat-2: #4d6b57; --heat-3: #8fae98;
-  --shadow: none; color-scheme: dark;
+  --bg: #0c1913; --bg-soft: #13261c; --bg-band: #16291f; --surface: #102119;
+  --ink: #eef3ef; --ink-2: #c3d0c8; --muted: #8fa596; --faint: #61756a;
+  --line: #1f3429; --line-2: #2e4639;
+  --forest: #9cc0a6; --forest-950: #0c1913; --sage: #7fa58c; --sage-2: #6b8a75; --sand: #c9924a;
+  --burgundy: #841f28; --red: #c94a52;
+  --accent: #c9924a; --accent-hover: #d9a361; --on-accent: #0c1913;
+  --ok: #7fd3a6; --ok-bg: #12291d; --bad: #f19a9a; --bad-bg: #2a1517; --warn-bg: #2a2315;
+  --input: #8cb8e6; --sel: #c9924a; --prec: #9cc0a6;
+  --sheet-h: #1f3f2f; --on-sheet-h: #ffffff; --target: #2a2416;
+  --heat-0: #16291f; --heat-1: #2d4a39; --heat-2: #5f8a6d; --heat-3: #c9924a;
+  --fill: #1f3f2f; --radius: 6px;
+  --shadow: 0 24px 48px -28px rgba(0, 0, 0, .55); color-scheme: dark;
 } }
 :root.dark, :root[data-theme="dark"] {
-  --bg: #111c15; --bg-soft: #16231a; --bg-band: #1a2a20; --surface: #142019;
-  --ink: #e9ece9; --ink-2: #c3cac5; --muted: #98a19b; --faint: #6f7a73;
-  --line: #26322b; --line-2: #3a4740;
-  --forest: #8fae98; --sage: #8fa394; --sage-2: #738175;
-  --accent: #84e4ae; --accent-hover: #a6eec5; --on-accent: #111c15;
-  --ok: #8fae98; --ok-bg: #1c2b22; --bad: #e07a82; --bad-bg: #2d1b1d; --warn-bg: #24241d;
-  --input: #7fb0e8; --sel: #8fae98; --prec: #8fa394;
-  --sheet-h: #22322a; --on-sheet-h: #e9ece9; --target: #23251e;
-  --heat-0: #1f2a24; --heat-1: #2f4639; --heat-2: #4d6b57; --heat-3: #8fae98;
-  --shadow: none; color-scheme: dark;
+  --bg: #0c1913; --bg-soft: #13261c; --bg-band: #16291f; --surface: #102119;
+  --ink: #eef3ef; --ink-2: #c3d0c8; --muted: #8fa596; --faint: #61756a;
+  --line: #1f3429; --line-2: #2e4639;
+  --forest: #9cc0a6; --forest-950: #0c1913; --sage: #7fa58c; --sage-2: #6b8a75; --sand: #c9924a;
+  --burgundy: #841f28; --red: #c94a52;
+  --accent: #c9924a; --accent-hover: #d9a361; --on-accent: #0c1913;
+  --ok: #7fd3a6; --ok-bg: #12291d; --bad: #f19a9a; --bad-bg: #2a1517; --warn-bg: #2a2315;
+  --input: #8cb8e6; --sel: #c9924a; --prec: #9cc0a6;
+  --sheet-h: #1f3f2f; --on-sheet-h: #ffffff; --target: #2a2416;
+  --heat-0: #16291f; --heat-1: #2d4a39; --heat-2: #5f8a6d; --heat-3: #c9924a;
+  --fill: #1f3f2f; --radius: 6px;
+  --shadow: 0 24px 48px -28px rgba(0, 0, 0, .55); color-scheme: dark;
 }
 :root.light { color-scheme: light; }
 
@@ -522,3 +526,69 @@ h2 { font-size: clamp(1.45rem, 2.2vw, 1.8rem); }
 .sb-name .sb-app { font-size: .68rem; letter-spacing: .1em; }
 .auth-home { flex-direction: row; align-items: center; gap: 14px; }
 @media (max-width: 640px) { .logo-lg { width: 52px; height: 52px; } }
+
+
+/* ================= Motyw Funduszu (ciemny, domyślny) =================
+   Te same zasady co zakładka Funduszu na stronie: gradient zieleni, siatka, ochra jako akcent,
+   linia bordo → ochra na kartach wyróżnionych. */
+:root.dark body {
+  background:
+    radial-gradient(60% 50% at 85% 0%, rgba(201, 146, 74, .08) 0%, rgba(201, 146, 74, 0) 70%),
+    linear-gradient(135deg, #13261c 0%, #0c1913 60%) fixed;
+}
+:root.dark body::before {
+  content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255, 255, 255, .028) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .028) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(180deg, #000 0%, transparent 70%);
+}
+:root.dark .shell { position: relative; z-index: 1; }
+:root.dark ::selection { background: #841f28; color: #fff; }
+:root.dark h1, :root.dark h2, :root.dark h3 { color: #fff; }
+
+/* pasek boczny i górny */
+:root.dark .sidebar { background: rgba(10, 21, 15, .92); border-right-color: var(--line); box-shadow: inset 0 3px 0 0 transparent; }
+:root.dark .sidebar::before { content: ''; display: block; height: 3px; margin: -24px 0 21px; background: linear-gradient(90deg, #841f28, #c9924a); }
+:root.dark .sb-brand, :root.dark .sb-brand:hover { color: #fff; }
+:root.dark .sb-app { color: var(--accent); }
+:root.dark .sb-link.active { background: rgba(201, 146, 74, .08); }
+:root.dark .sb-link:hover { background: rgba(255, 255, 255, .04); }
+:root.dark .topbar { background: rgba(12, 25, 19, .86); }
+
+/* przyciski */
+:root.dark button, :root.dark .btn { border-color: var(--line-2); color: var(--ink); }
+:root.dark button:hover, :root.dark .btn:hover { background: rgba(255, 255, 255, .06); border-color: var(--accent); color: #fff; }
+:root.dark button.primary, :root.dark .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+:root.dark button.primary:hover, :root.dark .btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--on-accent); }
+:root.dark input, :root.dark select, :root.dark textarea { background: rgba(255, 255, 255, .03); }
+:root.dark input:focus, :root.dark select:focus, :root.dark textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(201, 146, 74, .18); }
+
+/* karty jak karta portfela Funduszu */
+:root.dark .card { background: linear-gradient(180deg, rgba(255, 255, 255, .045) 0%, rgba(255, 255, 255, .015) 100%); border-color: rgba(255, 255, 255, .09); }
+:root.dark a.card:hover { border-color: rgba(201, 146, 74, .55); }
+:root.dark .hero-card, :root.dark .mini-progress, :root.dark .module-link { border-top: 0; position: relative; }
+:root.dark .hero-card::before, :root.dark .mini-progress::before, :root.dark .module-link::before { content: ''; position: absolute; left: 24px; right: 24px; top: -1px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #841f28, #c9924a); }
+:root.dark .stat-card { border-top-color: var(--line-2); }
+:root.dark .stat-row .stat-card:nth-child(2) { border-top-color: #841f28; }
+:root.dark .stat-row .stat-card:nth-child(3) { border-top-color: var(--accent); }
+:root.dark .stat-row .stat-card:nth-child(4) { border-top-color: var(--sage); }
+:root.dark .eyebrow { color: var(--accent); font-family: var(--serif); }
+:root.dark .page-header { color: #fff; }
+:root.dark .progress i { background: linear-gradient(90deg, #841f28, #c9924a); }
+:root.dark .chip { background: transparent; }
+
+/* elementy z pełnym wypełnieniem: ciemna zieleń zamiast jasnej, biały tekst zostaje czytelny */
+:root.dark .avatar, :root.dark .module.done .num, :root.dark table.tbl th, :root.dark .day.active, :root.dark .seg a.active,
+:root.dark .msg-row.user .bubble, :root.dark .timeline .num, :root.dark .toast { background: var(--fill); border-color: var(--fill); color: #fff; }
+:root.dark .avatar { box-shadow: inset 0 0 0 1.5px rgba(201, 146, 74, .6); color: var(--accent); background: transparent; }
+:root.dark .module.done .num, :root.dark .seg a.active, :root.dark .day.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+/* ekran logowania: znak wodny jak w hero Funduszu */
+:root.dark body.bare::after {
+  content: ''; position: fixed; z-index: 0; pointer-events: none;
+  right: -8vw; top: -10vh; width: min(760px, 62vw); aspect-ratio: 1;
+  background: rgba(255, 255, 255, .045);
+  -webkit-mask: url(img/mark-outline.svg) center / contain no-repeat; mask: url(img/mark-outline.svg) center / contain no-repeat;
+}
+:root.dark .auth-home { color: #fff; }
+:root.dark footer { border-top-color: var(--line); }

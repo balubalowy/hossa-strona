@@ -1,5 +1,5 @@
 // KNRK Hossa ProCapital - loader, komunikator intranetu (kanały działów, rangi) i paleta wyszukiwania (Ctrl/⌘ + K).
-// Komunikator to makieta UX: wiadomości zapisują się tylko w localStorage tej przeglądarki (klucz hossa_chat_v1).
+// Komunikator to makieta UX: wiadomości zapisują się tylko w localStorage tej przeglądarki (klucz hossa_chat_v2).
 (function () {
   /* ================= Loader ================= */
   (function runIntro() {
@@ -127,53 +127,20 @@
   ];
   const LEADS = { nauka: 'jg', projekty: 'ss', pr: 'kk', marketing: 'po', finanse: 'nw', hr: 'af', fundusz: 'bk', ogolny: 'ss' };
 
-  // Wiadomości przykładowe: d = ile dni temu, t = godzina.
-  const SEED = {
-    ogolny: [
-      ['ss', 2, '18:05', 'Dzień dobry wszystkim. Podsumowanie spotkania Zarządu jest w dokumentach Koła, najważniejsze punkty wrzucę też tutaj.'],
-      ['af', 1, '10:12', 'Przypomnienie: kto jeszcze nie uzupełnił profilu w intranecie, niech to zrobi do piątku.', { '👍': ['ss', 'nw', 'po'] }],
-      ['nw', 0, '09:40', 'Budżety działów na kolejny miesiąc: proszę liderów o potwierdzenie kwot w kanale #finanse.']
-    ],
-    fundusz: [
-      ['bk', 1, '16:20', 'Na najbliższe posiedzenie KI mamy 3 wyceny do sprawdzenia. Autorzy, proszę o komplet załączników dzień przed terminem.'],
-      ['ps', 1, '16:48', 'DZR dorzuci przegląd założeń WACC i stress test stopy wzrostu g do każdej z nich.', { '✓': ['bk', 'mj'] }],
-      ['jp', 0, '08:55', 'Aktualizacja modelu po wynikach kwartalnych gotowa, zostało tylko oświadczenie o stanie posiadania.'],
-      ['mj', 0, '09:30', '@Julia Pawlak dzięki, zerknę dziś wieczorem. Pamiętaj o historii 12 miesięcy w tabeli.']
-    ],
-    nauka: [
-      ['jg', 2, '12:00', 'Plan Spotkań Środowych do końca semestru jest gotowy. Brakuje nam jeszcze jednego prelegenta z obszaru rynku długu.'],
-      ['ml', 1, '20:14', 'Mogę przygotować krótki warsztat z budowy WACC na podstawie zadań z FinModel Academy.', { '👍': ['jg'] }],
-      ['jg', 0, '08:10', 'Świetnie, wpisuję na listę. Newsletter wychodzi w czwartek, materiały proszę do środy.']
-    ],
-    projekty: [
-      ['wm', 1, '14:30', 'Lista zgłoszeń na wyjazd konferencyjny jest otwarta do końca tygodnia.'],
-      ['ss', 0, '11:05', 'Nagrywamy kolejny odcinek podcastu. Szukamy osoby do przygotowania pytań.', { '👀': ['wm', 'ml'] }]
-    ],
-    pr: [
-      ['kk', 1, '13:15', 'Rozmowy z partnerami na kolejny semestr trwają. Aktualizacja statusu po spotkaniu w przyszłym tygodniu.']
-    ],
-    marketing: [
-      ['po', 1, '17:40', 'Nowe szablony grafik na Spotkania Środowe są w folderze działu.'],
-      ['aj', 0, '10:02', 'Prośba: zapowiedzi wydarzeń wysyłajcie z wyprzedzeniem minimum 5 dni.']
-    ],
-    finanse: [
-      ['nw', 1, '09:00', 'Proszę o rozliczenie kosztów ostatniego wydarzenia, faktury do mnie.']
-    ],
-    hr: [
-      ['af', 2, '15:00', 'Onboarding nowych członków: spotkanie w przyszły wtorek, sala zostanie potwierdzona.'],
-      ['af', 0, '12:20', 'Uzupełniona lista opiekunów dla nowych osób w działach.', { '✓': ['ss'] }]
-    ]
-  };
+  // Kanały startują puste (wiadomości przykładowe usunięte 07.12.2026).
+  const SEED = {};
 
   /* ================= Stan (localStorage) ================= */
-  const KEY = 'hossa_chat_v1';
+  const KEY = 'hossa_chat_v2';
+  // Usunięcie wiadomości zapisanych w poprzedniej wersji komunikatora.
+  try { localStorage.removeItem('hossa_chat_v1'); } catch (e) { /* tryb prywatny */ }
   let state = load();
 
   function load() {
     let s = null;
     try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { s = null; }
-    if (s && s.v === 1) return s;
-    s = { v: 1, msgs: {}, read: {} };
+    if (s && s.v === 2) return s;
+    s = { v: 2, msgs: {}, read: {} };
     const today = new Date();
     let n = 0;
     Object.keys(SEED).forEach(function (ch) {
@@ -405,6 +372,7 @@
       '</article>';
       prev = m;
     });
+    if (!msgs.length) html = '<div class="chat-empty"><strong>Brak wiadomości na tym kanale</strong><span>Napisz pierwszą wiadomość albo wpisz /pomoc, żeby zobaczyć polecenia Hossa Bota.</span></div>';
     this.log.innerHTML = html;
     this.log.style.scrollBehavior = 'auto';
     this.log.scrollTop = this.log.scrollHeight;

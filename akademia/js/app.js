@@ -47,9 +47,9 @@
 
   // ---------- motyw ----------
   const root = document.documentElement;
-  const setTheme = t => { root.classList.remove('light', 'dark'); root.classList.add(t); root.dataset.theme = t; try { localStorage.setItem('fma_theme', t); } catch { } };
-  let theme; try { theme = localStorage.getItem('fma_theme'); } catch { }
-  setTheme(theme || 'light'); // strona Hossy jest jasna; ciemny motyw tylko z przycisku
+  const setTheme = t => { root.classList.remove('light', 'dark'); root.classList.add(t); root.dataset.theme = t; try { localStorage.setItem('fma_theme2', t); } catch { } };
+  let theme; try { theme = localStorage.getItem('fma_theme2'); } catch { }
+  setTheme(theme || 'dark'); // domyślnie ciemny motyw Funduszu; jasny z przycisku Motyw
   $('#theme').addEventListener('click', () => setTheme(root.classList.contains('dark') ? 'light' : 'dark'));
   $('#logout').addEventListener('click', signOut);
 
