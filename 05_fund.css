@@ -1,0 +1,221 @@
+/* KNRK Hossa ProCapital - zakładka Funduszu jako osobna, wyróżniona sekcja.
+   Ciemny motyw (zieleń z Brandbooka), akcenty ochra/bordo, własne hero i przyklejone podmenu.
+   Wszystko jest ograniczone do .fund-view i body.in-fund - reszta strony pozostaje jasna. */
+.fund-view {
+  --fx-bg: #0c1913;
+  --fx-bg-2: #102119;
+  --fx-card: rgba(255, 255, 255, 0.035);
+  --fx-line: rgba(255, 255, 255, 0.09);
+  --fx-line-strong: rgba(255, 255, 255, 0.18);
+  --fx-text: #eef3ef;
+  --fx-soft: #a9bab0;
+  --fx-mute: #7d9085;
+  --fx-pos: #7fd3a6;
+  --fx-neg: #f19a9a;
+  background: var(--fx-bg);
+  color: var(--fx-text);
+}
+.fund-view [id] { scroll-margin-top: 62px; } /* + 90 px scroll-padding z 05_base.css */
+
+/* ---------- Nagłówek strony w trybie Funduszu ---------- */
+body.in-fund .site-nav { background: rgba(12, 25, 19, 0.94); border-bottom-color: rgba(255, 255, 255, 0.08); }
+body.in-fund .brand-name strong { color: #fff; }
+body.in-fund .brand-name span { color: #8fa596; }
+body.in-fund .nav-tabs a { color: #b4c3ba; }
+body.in-fund .nav-tabs a:hover, body.in-fund .nav-tabs a.active { color: #fff; }
+body.in-fund .nav-tabs a.active { box-shadow: inset 0 -2px 0 var(--ochre); border-bottom-color: transparent; }
+body.in-fund .nav-search { border-color: rgba(255, 255, 255, 0.16); color: #b4c3ba; background: transparent; }
+body.in-fund .nav-search kbd { background: rgba(255, 255, 255, 0.08); color: #b4c3ba; border-color: transparent; }
+body.in-fund .auth-btn { background: var(--ochre); border-color: var(--ochre); color: #0c1913; }
+body.in-fund .auth-btn--out { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.2); }
+body.in-fund .nav-burger { border-color: rgba(255, 255, 255, 0.2); }
+body.in-fund .nav-burger span { background: #fff; }
+@media (max-width: 1100px) {
+  body.in-fund .nav-tabs { background: #0c1913; border-bottom-color: rgba(255, 255, 255, 0.08); }
+  body.in-fund .nav-tabs a { border-bottom-color: rgba(255, 255, 255, 0.08); }
+  body.in-fund .nav-tabs a.active { background: rgba(255, 255, 255, 0.05); border-left-color: var(--ochre); box-shadow: none; }
+}
+@media (min-width: 1101px) and (max-width: 1600px) {
+  body.in-fund.is-auth .nav-tabs { background: #0c1913; }
+  body.in-fund.is-auth .nav-tabs a { border-bottom-color: rgba(255, 255, 255, 0.08); }
+  body.in-fund.is-auth .nav-tabs a.active { background: rgba(255, 255, 255, 0.05); border-left-color: var(--ochre); }
+}
+
+/* ---------- Hero ---------- */
+.fx-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 72px 0 0;
+  background:
+    radial-gradient(70% 90% at 85% 10%, rgba(201, 146, 74, 0.12) 0%, rgba(201, 146, 74, 0) 60%),
+    var(--grad);
+  border-bottom: 1px solid var(--fx-line);
+}
+/* Delikatna siatka jak na papierze milimetrowym */
+.fx-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
+  pointer-events: none;
+}
+.fx-watermark {
+  position: absolute;
+  right: -6%;
+  top: -12%;
+  width: min(760px, 62vw);
+  height: auto;
+  aspect-ratio: 1;
+  color: rgba(255, 255, 255, 0.045);
+  pointer-events: none;
+}
+.fx-hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 64px; align-items: center; }
+.fx-logo { display: block; width: 240px; height: auto; margin-bottom: 40px; }
+.fx-title { font: 700 clamp(2.1rem, 4vw, 3.25rem) / 1.08 var(--serif); letter-spacing: -0.025em; margin-bottom: 22px; max-width: 640px; }
+.fx-title em { font-style: normal; color: var(--ochre); }
+.fx-lead { font-size: 1.05rem; line-height: 1.7; color: var(--fx-soft); max-width: 560px; }
+.btn-ochre { background: var(--ochre); color: #0c1913; }
+.btn-ochre:hover { background: #d9a361; }
+
+.fund-view .portfolio-card {
+  position: relative;
+  border: 1px solid var(--fx-line-strong);
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.fund-view .portfolio-card::before { content: ''; position: absolute; left: 26px; right: 26px; top: -1px; height: 2px; background: linear-gradient(90deg, var(--oxblood), var(--ochre)); border-radius: 2px; }
+.fund-view .pc-head { font-family: var(--serif); font-weight: 700; font-size: 10.5px; color: var(--fx-mute); border-bottom-color: var(--fx-line); }
+.fund-view .pc-kpis strong { font-family: var(--serif); font-weight: 700; letter-spacing: -0.01em; }
+.fund-view .pc-kpis small, .fund-view .saa small { color: var(--fx-mute); }
+.fund-view .pc-chart { border-color: var(--fx-line); border-radius: 6px; }
+.fund-view .saa-bar { border-radius: 4px; overflow: hidden; }
+.fund-view .saa-eq { background: var(--ochre); color: #0c1913; }
+.fund-view .neg { color: var(--fx-neg); }
+
+.fx-kpis { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 72px; border-top: 1px solid var(--fx-line-strong); }
+.fx-kpis > div { padding: 26px 28px 30px 0; }
+.fx-kpis > div + div { padding-left: 28px; border-left: 1px solid var(--fx-line); }
+.fx-kpis dt { font: 700 clamp(1.5rem, 2.4vw, 2rem) / 1 var(--serif); letter-spacing: -0.02em; color: #fff; }
+.fx-kpis dd { margin-top: 10px; font-size: 13px; color: var(--fx-soft); max-width: 220px; }
+
+/* ---------- Przyklejone podmenu Funduszu ---------- */
+.fx-nav {
+  position: sticky;
+  top: 88px;
+  z-index: 40;
+  background: rgba(16, 33, 25, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--fx-line);
+}
+.fx-nav-inner { display: flex; align-items: center; gap: 28px; height: 56px; }
+.fx-nav-brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; font: 700 11px var(--serif); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ochre); padding-right: 24px; border-right: 1px solid var(--fx-line); height: 28px; }
+.fx-nav-brand svg { width: 22px; height: 22px; color: #fff; }
+.fx-nav-links { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; flex: 1; height: 100%; }
+.fx-nav-links::-webkit-scrollbar { display: none; }
+.fx-nav-links a { display: flex; align-items: center; padding: 0 12px; white-space: nowrap; font-size: 0.84rem; font-weight: 500; color: var(--fx-soft); box-shadow: inset 0 -2px 0 transparent; transition: color 0.2s, box-shadow 0.25s var(--ease); }
+.fx-nav-links a:hover { color: #fff; }
+.fx-nav-links a.is-current { color: #fff; box-shadow: inset 0 -2px 0 var(--ochre); }
+.fx-nav-cta { flex-shrink: 0; padding: 8px 16px; border-radius: var(--radius); background: var(--oxblood); color: #fff; font-size: 0.82rem; font-weight: 600; transition: background 0.2s; }
+.fx-nav-cta:hover { background: var(--oxblood-700); }
+
+/* ---------- Sekcje w ciemnym motywie ---------- */
+.fund-view .sec { background: var(--fx-bg); border-bottom-color: var(--fx-line); }
+.fund-view .sec--white { background: var(--fx-bg-2); }
+.fund-view .sec--paper { background: #0e1d16; }
+.fund-view .h2 { color: #fff; }
+.fund-view .kicker { color: var(--ochre); }
+.fund-view .kicker::before { background: var(--ochre); }
+.fund-view .muted, .fund-view .hint { color: var(--fx-soft); }
+.fund-view .muted.small { color: var(--fx-mute); }
+
+/* Indeks Case Studies */
+.fund-view .mode-tabs { border-color: var(--fx-line-strong); border-radius: var(--radius); overflow: hidden; }
+.fund-view .m-tab { background: transparent; color: var(--fx-soft); }
+.fund-view .m-tab.active { background: var(--ochre); color: #0c1913; }
+.fund-view .filter-tabs { border-bottom-color: var(--fx-line); }
+.fund-view .f-tab { color: var(--fx-mute); }
+.fund-view .f-tab.active, .fund-view .f-tab:hover { color: #fff; border-bottom-color: var(--ochre); }
+.fund-view .sort-btn { border-color: var(--fx-line-strong); color: var(--fx-soft); border-radius: var(--radius); }
+.fund-view .sort-btn:hover { border-color: var(--ochre); color: #fff; }
+.fund-view .val-index { border-top: 2px solid var(--ochre); border-radius: 0 0 8px 8px; background: var(--fx-card); }
+.fund-view .vrow { border-bottom-color: var(--fx-line); }
+.fund-view .vrow--head { background: rgba(255, 255, 255, 0.04); color: var(--fx-mute); font-family: var(--serif); }
+.fund-view .co { font-family: var(--serif); font-weight: 700; font-size: 1.15rem; color: #fff; letter-spacing: -0.01em; }
+.fund-view .tkr { color: var(--ochre); font-family: var(--serif); font-weight: 700; }
+.fund-view .sub { color: var(--fx-soft); }
+.fund-view .num { color: #dfe7e2; font-family: var(--sans); font-variant-numeric: tabular-nums; }
+.fund-view .dev { font-family: var(--sans); font-variant-numeric: tabular-nums; }
+.fund-view .dev--pos { color: var(--fx-pos); }
+.fund-view .dev--neg { color: var(--fx-neg); }
+.fund-view .vrow:not(.vrow--head):not(.vrow--pos):hover,
+.fund-view .vrow:not(.vrow--head):not(.vrow--pos):focus-visible { background: rgba(201, 146, 74, 0.08); color: inherit; box-shadow: inset 3px 0 0 var(--ochre); }
+.fund-view .vrow:not(.vrow--head):not(.vrow--pos):hover .tkr { color: var(--ochre); }
+.fund-view .vrow:not(.vrow--head):not(.vrow--pos):hover .dev--pos { color: var(--fx-pos); }
+.fund-view .empty-state { color: var(--fx-soft); border-bottom-color: var(--fx-line); }
+
+/* Wiersze, ludzie, dokumenty, tabela, partnerzy, karty */
+.fund-view .rows, .fund-view .row { border-color: var(--fx-line); }
+.fund-view .row .idx { color: var(--ochre); font-family: var(--serif); font-weight: 700; font-size: 0.8rem; }
+.fund-view .row h3 { color: #fff; font-family: var(--serif); font-weight: 700; }
+.fund-view .row p { color: var(--fx-soft); }
+.fund-view .people, .fund-view .person { border-color: var(--fx-line); border-radius: 0; }
+.fund-view .person strong { color: #fff; }
+.fund-view .person span:not(.avatar) { color: var(--fx-soft); }
+.fund-view .avatar { background: transparent; color: var(--ochre); box-shadow: inset 0 0 0 1.5px rgba(201, 146, 74, 0.6); border-radius: 50%; }
+.fund-view .doc-list { background: var(--fx-line); border-color: var(--fx-line); border-radius: 8px; overflow: hidden; }
+.fund-view .doc-item { background: var(--fx-bg-2); border-radius: 0; transition: background 0.2s; }
+.fund-view .sec--white .doc-item { background: var(--fx-bg); }
+.fund-view a.doc-item:hover { background: rgba(201, 146, 74, 0.08); }
+.fund-view .doc-item strong { color: #fff; }
+.fund-view a.doc-item:hover strong { color: var(--ochre); }
+.fund-view .doc-item span { color: var(--fx-mute); }
+.fund-view .dept-table { background: transparent; border-top: 2px solid var(--ochre); }
+.fund-view .dept-table th { background: rgba(255, 255, 255, 0.04); color: var(--fx-mute); font-family: var(--serif); }
+.fund-view .dept-table th, .fund-view .dept-table td { border-bottom-color: var(--fx-line); color: var(--fx-soft); }
+.fund-view .dept-table td strong { color: #fff; }
+.fund-view .partners { border-color: var(--fx-line); border-radius: 8px; overflow: hidden; }
+.fund-view .partners div { background: transparent; color: var(--fx-soft); border-color: var(--fx-line); font-family: var(--serif); }
+.fund-view .partners div:hover { background: rgba(255, 255, 255, 0.04); color: #fff; }
+.fund-view .hub-grid { background: var(--fx-line); border-color: var(--fx-line); border-radius: 8px; overflow: hidden; }
+.fund-view .hub-card { background: var(--fx-bg-2); }
+.fund-view .hub-card:hover { background: rgba(201, 146, 74, 0.08); }
+.fund-view .hub-card h3 { color: #fff; font-family: var(--serif); font-weight: 700; }
+.fund-view .hub-card p { color: var(--fx-soft); }
+.fund-view .hub-card .meta { color: var(--ochre); }
+
+/* Wsparcie: bordowy akcent na koniec */
+.fund-view .donate { background: linear-gradient(135deg, #841f28 0%, #5e141b 100%); }
+.fund-view .donate .kicker--light { color: #f0c9a0; }
+.fund-view .donate .kicker--light::before { background: #f0c9a0; }
+.fund-view .donate .lead--light { color: #f3dcdc; }
+.fund-view .donate-box { border-color: rgba(255, 255, 255, 0.22); border-radius: 10px; background: rgba(0, 0, 0, 0.14); }
+.fund-view .donate-box small { color: #f0c9a0; }
+.fund-view .donate .btn-light { color: var(--oxblood); }
+
+@media (max-width: 1100px) {
+  .fx-hero-grid { grid-template-columns: 1fr; gap: 48px; }
+  .fx-kpis { grid-template-columns: repeat(2, 1fr); }
+  .fx-kpis > div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .fx-kpis > div:nth-child(n + 3) { border-top: 1px solid var(--fx-line); }
+}
+@media (max-width: 760px) {
+  .fund-view [id] { scroll-margin-top: 40px; }
+  .fx-hero { padding-top: 48px; }
+  .fx-logo { width: 190px; margin-bottom: 28px; }
+  .fx-watermark { width: 120vw; right: -40%; top: -4%; }
+  .fx-kpis { margin-top: 48px; }
+  .fx-kpis > div { padding: 20px 16px 22px 0; }
+  .fx-kpis > div + div { padding-left: 16px; }
+  .fx-kpis > div:nth-child(3) { padding-left: 0; }
+  .fx-nav { top: 72px; }
+  .fx-nav-inner { gap: 14px; height: 52px; }
+  .fx-nav-brand span { display: none; }
+  .fx-nav-brand { padding-right: 14px; }
+  .fx-nav-cta { padding: 7px 12px; }
+}

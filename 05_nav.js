@@ -20,6 +20,7 @@
 
   function showView(name) {
     views.forEach(function (v) { v.hidden = v.dataset.view !== name; });
+    document.body.classList.toggle('in-fund', name === 'fundusz');
     tabs.forEach(function (t) {
       const isActive = t.dataset.tab === name;
       t.classList.toggle('active', isActive);

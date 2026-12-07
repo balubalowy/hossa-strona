@@ -142,8 +142,41 @@
     });
   }
 
+  /* ---------- Podmenu Funduszu: podświetlenie bieżącej sekcji ---------- */
+  function initFundNav() {
+    const nav = document.querySelector('.fx-nav');
+    const links = Array.prototype.slice.call(document.querySelectorAll('.fx-nav-links a'));
+    if (!nav || !links.length) return;
+    const byHash = function (h) { return links.find(function (a) { return a.getAttribute('href') === '#' + h; }); };
+    // Kolejność jak na stronie; sekcje bez własnego linku podświetlają najbliższy powiązany.
+    const sections = [
+      ['pozycje-i-wyceny', 'pozycje-i-wyceny'], ['polityka', 'polityka'], ['nadzor', 'polityka'],
+      ['proces', 'proces'], ['bramka', 'proces'], ['organy', 'organy'], ['zespol', 'zespol'],
+      ['historia', 'zespol'], ['dokumenty', 'dokumenty'], ['prawne', 'prawne'], ['wspolpraca', 'prawne'], ['wsparcie', 'prawne']
+    ].map(function (p) { return { el: document.getElementById(p[0]), link: byHash(p[1]) }; })
+      .filter(function (p) { return p.el && p.link; });
+    let current = null;
+
+    function update() {
+      if (nav.offsetParent === null) return; // zakładka Funduszu niewidoczna
+      const line = nav.getBoundingClientRect().bottom + 24;
+      let next = null;
+      sections.forEach(function (p) { if (p.el.getBoundingClientRect().top <= line) next = p.link; });
+      if (next === current) return;
+      current = next;
+      links.forEach(function (a) { a.classList.toggle('is-current', a === next); });
+      const bar = next && next.parentElement;
+      if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: next.offsetLeft - 24, behavior: 'smooth' });
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('hashchange', function () { setTimeout(update, 0); });
+    window.addEventListener('resize', update);
+    update();
+  }
+
   initModes();
   initFilterAndSort();
   initChart();
   initCopyIban();
+  initFundNav();
 })();

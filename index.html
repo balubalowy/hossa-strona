@@ -7,12 +7,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="05_base.css?v=20261206e" />
-  <link rel="stylesheet" href="05_sections.css?v=20261206e" />
-  <link rel="stylesheet" href="05_fundusz.css?v=20261206e" />
-  <link rel="stylesheet" href="05_intranet.css?v=20261206e" />
-  <link rel="stylesheet" href="05_extras.css?v=20261206e" />
-  <link rel="stylesheet" href="05_brand.css?v=20261206e" />
+  <link rel="stylesheet" href="05_base.css?v=20261206g" />
+  <link rel="stylesheet" href="05_sections.css?v=20261206g" />
+  <link rel="stylesheet" href="05_fundusz.css?v=20261206g" />
+  <link rel="stylesheet" href="05_intranet.css?v=20261206g" />
+  <link rel="stylesheet" href="05_extras.css?v=20261206g" />
+  <link rel="stylesheet" href="05_brand.css?v=20261206g" />
+  <link rel="stylesheet" href="05_fund.css?v=20261206g" />
   <script>
     // Ekran wczytywania przy każdym wejściu i odświeżeniu; przy ograniczonym ruchu wersja statyczna.
     (function (r) {
@@ -304,16 +305,18 @@
     </section>
 
     <!-- ============ PUBLICZNE: FUNDUSZ ============ -->
-    <section class="view" id="view-fundusz" data-view="fundusz" hidden>
-      <div class="hero-dark hero-dark--short">
-        <div class="wrap hero-grid">
-          <div>
-            <div class="kicker kicker--light">Student Managed Investment Fund · UEW</div>
-            <h1 class="h1 h1--md">Fundusz Hossa ProCapital</h1>
-            <p class="lead lead--light">Pierwszy w Polsce studencki fundusz inwestujący na rynku kapitałowym. Analitycy przygotowują modele DCF i porównawcze, bronią ich przed Komitetem Inwestycyjnym i publikują Case Studies.</p>
+    <section class="view fund-view" id="view-fundusz" data-view="fundusz" hidden>
+      <header class="fx-hero">
+        <svg class="fx-watermark" viewBox="0 0 500 500" aria-hidden="true"><use href="#hossa-logo" /></svg>
+        <div class="wrap fx-hero-grid">
+          <div class="fx-hero-copy">
+            <img class="fx-logo" src="assets/brand/logo-fundusz-white.svg" alt="Fundusz Hossa ProCapital" width="240" height="81" />
+            <div class="label label--light">Student Managed Investment Fund · UEW</div>
+            <h1 class="fx-title">Pierwszy w Polsce studencki fundusz <em>inwestujący na GPW.</em></h1>
+            <p class="fx-lead">Analitycy Koła budują modele DCF i porównawcze, bronią ich przed Komitetem Inwestycyjnym i publikują Case Studies. Portfel prowadzimy ze środków własnych Stowarzyszenia, pod opieką naukową UEW.</p>
             <div class="btn-row">
-              <a href="#pozycje-i-wyceny" class="btn btn-light">Pozycje i Case Studies →</a>
-              <a href="#wsparcie" class="btn btn-outline-light">Wesprzyj fundusz</a>
+              <a href="#pozycje-i-wyceny" class="btn btn-ochre">Case Studies i portfel →</a>
+              <a href="#wsparcie" class="btn btn-outline-light">Wesprzyj Fundusz</a>
             </div>
           </div>
           <aside class="portfolio-card" aria-label="Podsumowanie portfela">
@@ -330,7 +333,31 @@
             </div>
           </aside>
         </div>
-      </div>
+        <div class="wrap">
+          <dl class="fx-kpis">
+            <div><dt>13</dt><dd>opublikowanych Case Studies</dd></div>
+            <div><dt>04.03.2026</dt><dd>start inwestycji z rachunku Stowarzyszenia</dd></div>
+            <div><dt>60 / 40</dt><dd>benchmark sWIG80 / TBSP</dd></div>
+            <div><dt>5</dt><dd>etapów weryfikacji każdej analizy</dd></div>
+          </dl>
+        </div>
+      </header>
+
+      <nav class="fx-nav" aria-label="Sekcje Funduszu">
+        <div class="wrap fx-nav-inner">
+          <a class="fx-nav-brand" href="#fundusz"><svg viewBox="0 0 500 500" aria-hidden="true"><use href="#hossa-logo" /></svg><span>Fundusz</span></a>
+          <div class="fx-nav-links">
+            <a href="#pozycje-i-wyceny">Portfel i analizy</a>
+            <a href="#polityka">Polityka</a>
+            <a href="#proces">Proces</a>
+            <a href="#organy">Organizacja</a>
+            <a href="#zespol">Zespół</a>
+            <a href="#dokumenty">Dokumenty</a>
+            <a href="#prawne">Informacje prawne</a>
+          </div>
+          <a class="fx-nav-cta" href="#wsparcie">Wesprzyj</a>
+        </div>
+      </nav>
 
       <script type="application/json" id="perf-data">{ "labels": [], "portfolio": [], "benchmark": [] }</script>
 
@@ -357,7 +384,7 @@
               </div>
               <button class="sort-btn" id="sort-dev" type="button">Sortuj wg odchylenia ↓</button>
             </div>
-            <p class="hint">Źródło: `Członkowie_Spółki_Portfel (3).xlsx` (arkusz `3_PORTFEL`, stan na 2026-12-04). Kliknij spółkę, aby otworzyć jej osobną stronę Case Study.</p>
+            <p class="hint">Stan na 4 grudnia 2026. Kliknij spółkę, aby otworzyć jej Case Study.</p>
             <div class="val-index" id="val-index">
               <div class="vrow vrow--head"><div>Spółka</div><div class="hide-sm">Sektor</div><div class="hide-sm">Kurs</div><div>Cena modelowa</div><div>Odchylenie</div><div class="hide-sm">Analityk</div></div>
               <a class="vrow" href="rainbow-tours/index.html" data-tags="high" data-dev="65.85"><div class="co">Rainbow Tours <small class="tkr">RBW</small></div><div class="sub hide-sm">Turystyka</div><div class="num hide-sm">123,50 zł</div><div class="num">204,82 zł</div><div class="dev dev--pos">+65,85%</div><div class="sub hide-sm">I. Łata, M. Mowczan</div></a>
@@ -378,7 +405,7 @@
           </div>
 
           <div id="panel-positions" hidden>
-            <p class="hint">Aktualny skład portfela z `hossaprocapital.pl/fundusz/#przeglad` (stan na 2026-12-04, 17:00).</p>
+            <p class="hint">Skład portfela Stowarzyszenia, stan na 4 grudnia 2026, godz. 17:00.</p>
             <div class="val-index">
               <div class="vrow vrow--head vrow--pos"><div>Pozycja</div><div>Sektor</div><div>Udział</div><div class="hide-sm">Zwrot</div></div>
               <div class="vrow vrow--pos"><div class="co">BETA ETF sWIG80TR FIZ</div><div class="sub">ETF akcyjny</div><div class="num">41,8%</div><div class="dev dev--neg hide-sm">-5,92%</div></div>
@@ -394,7 +421,7 @@
         </div>
       </section>
 
-      <section class="sec">
+      <section class="sec" id="polityka">
         <div class="wrap split">
           <div>
             <div class="kicker">Polityka Inwestycyjna</div>
@@ -409,7 +436,7 @@
         </div>
       </section>
 
-      <section class="sec sec--white">
+      <section class="sec sec--white" id="nadzor">
         <div class="wrap split">
           <div>
             <div class="kicker">Komisja Rewizyjna UEW</div>
@@ -449,7 +476,7 @@
         </div>
       </section>
 
-      <section class="sec sec--paper">
+      <section class="sec sec--paper" id="bramka">
         <div class="wrap">
           <div class="kicker">Bramka publikacji</div>
           <h2 class="h2">Co musi zawierać każde Case Study</h2>
@@ -464,7 +491,7 @@
         </div>
       </section>
 
-      <section class="sec sec--white">
+      <section class="sec sec--white" id="organy">
         <div class="wrap">
           <div class="kicker">Organizacja Funduszu</div>
           <h2 class="h2">Organy i role</h2>
@@ -482,7 +509,7 @@
         </div>
       </section>
 
-      <section class="sec">
+      <section class="sec" id="zespol">
         <div class="wrap split">
           <div>
             <div class="kicker">Zespół Funduszu</div>
@@ -501,7 +528,7 @@
         </div>
       </section>
 
-      <section class="sec sec--white">
+      <section class="sec sec--white" id="historia">
         <div class="wrap split">
           <div>
             <div class="kicker">Historia Funduszu</div>
@@ -549,7 +576,7 @@
         </div>
       </section>
 
-      <section class="sec sec--white">
+      <section class="sec sec--white" id="wspolpraca">
         <div class="wrap">
           <div class="kicker">Dla partnerów</div>
           <h2 class="h2">Formy współpracy</h2>
@@ -903,9 +930,9 @@
     </div>
   </footer>
 
-  <script src="05_auth.js?v=20261206e"></script>
-  <script src="05_nav.js?v=20261206e"></script>
-  <script src="05_fundusz.js?v=20261206e"></script>
-  <script src="05_extras.js?v=20261206e"></script>
+  <script src="05_auth.js?v=20261206g"></script>
+  <script src="05_nav.js?v=20261206g"></script>
+  <script src="05_fundusz.js?v=20261206g"></script>
+  <script src="05_extras.js?v=20261206g"></script>
 </body>
 </html>
